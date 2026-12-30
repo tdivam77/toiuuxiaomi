@@ -1,0 +1,11 @@
+toolchain/
+backup/
+out/
+signing.*
+*.apk
+!/ToiUuXiaomi.apk
+*.idsig
+*.mtz
+HANDOFF.md
+# Contain the phone maker's own English text.
+i18n/translations/*/own-rom*.json
