@@ -30,6 +30,11 @@ App nhỏ cho máy Xiaomi chạy ROM Trung Quốc (HyperOS), không cần root. 
    Điện thoại hỏi hai lần: cho cài app, và luôn cho phép khóa của app. Thêm `-Pack goi.mtz` nếu có gói ngôn ngữ.
 4. Xong thì có thể tắt Tùy chọn nhà phát triển. Cử chỉ và thông báo vẫn chạy. Các mục khác cần Wi-Fi: app tự bật gỡ lỗi không dây trong lúc làm rồi tắt đi.
 
+### Giới hạn
+
+- HyperOS có thể gỡ gói ngôn ngữ một lúc sau khi khởi động lại máy. App sẽ hiện thông báo, bấm một lần để áp dụng lại.
+- Một số app cài sẵn không gỡ được, app chỉ tắt chúng đi.
+
 ## English
 
 A small app for Xiaomi phones on the China ROM (HyperOS). No root. Tested only on a Xiaomi 15 Ultra with Android 17; parts of it may not work on other phones.
@@ -59,6 +64,11 @@ The app itself speaks 18 languages.
 
    The phone asks twice: to install the app, and to always allow its key. Add `-Pack language.mtz` if you have a language pack.
 4. You may then turn Developer options off. Gestures and notifications keep working. The other features need Wi-Fi: the app turns wireless debugging on while it works and off again afterwards.
+
+### Limits
+
+- HyperOS may take the language pack away some time after a restart. The app then shows a notification; one tap applies it again.
+- Some preinstalled apps cannot be removed, only turned off.
 
 ### Make a language pack
 
