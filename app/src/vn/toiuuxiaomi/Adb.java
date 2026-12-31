@@ -64,8 +64,10 @@ final class Adb implements Closeable {
     }
 
     /** The key never leaves the app's private storage. */
-    static synchronized Identity identity(Context c) throws Exception {
-        File kf = new File(c.getNoBackupFilesDir(), "adb.key"), cf = new File(c.getNoBackupFilesDir(), "adb.crt");
+    static Identity identity(Context c) throws Exception { return identity(c.getNoBackupFilesDir()); }
+
+    static synchronized Identity identity(File dir) throws Exception {
+        File kf = new File(dir, "adb.key"), cf = new File(dir, "adb.crt");
         CertificateFactory x509 = CertificateFactory.getInstance("X.509");
         if (kf.isFile() && cf.isFile()) {
             KeyFactory f = KeyFactory.getInstance("RSA");
@@ -196,7 +198,7 @@ final class Adb implements Closeable {
         socket.setSoTimeout(0);
     }
 
-    private static SSLContext tls(final Identity id) throws Exception {
+    static SSLContext tls(final Identity id) throws Exception {
         KeyManager km = new X509ExtendedKeyManager() {
             @Override public String chooseClientAlias(String[] t, Principal[] i, Socket s) { return "k"; }
             @Override public String chooseEngineClientAlias(String[] t, Principal[] i, SSLEngine e) { return "k"; }

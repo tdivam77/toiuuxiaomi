@@ -42,6 +42,7 @@ public final class Daemon {
         try {
             DIR.mkdirs();
             loadConf();
+            Theme.unpack();
             if (args.length > 0) { System.out.println(command(args)); System.exit(0); }
             byte[] r = new byte[24];
             new SecureRandom().nextBytes(r);
@@ -74,10 +75,12 @@ public final class Daemon {
     private static String command(String[] a) {
         String arg = a.length > 1 ? a[1] : "";
         switch (a[0]) {
-            case "reset": conf.setProperty("vi", "0"); saveConf(); return Theme.apply(Theme.defaultId());
+            case "reset": Theme.ask = false; conf.setProperty("vi", "0"); saveConf(); return Theme.apply(Theme.defaultId());
             case "pack": return Theme.setPack(arg);
             case "merge": return Theme.mergeAndApply(arg);
             case "renumber": return Theme.renumber();
+            case "again": Theme.ask = false; return Theme.again();
+            case "clean": return Theme.clean();
             default: return "unknown";
         }
     }
@@ -104,11 +107,11 @@ public final class Daemon {
                 case "push": push(arg); res = "ok"; break;
                 case "allow": res = allow(arg); break;
                 case "unpush": unpush(arg); res = "ok"; break;
-                case "apply": res = Theme.onTop(); log("apply " + res); break;
+                case "apply": Theme.ask = !arg.equals("quiet"); res = Theme.onTop(); log("apply " + res); break;
                 case "pack": res = Theme.setPack(unb64(arg)); break;
                 case "merge": res = Theme.mergeAndApply(unb64(arg)); break;
-                case "font": res = Theme.font(unb64(arg)); log("font " + res); break;
-                case "renumber": res = Theme.renumber(); log("renumber " + res); break;
+                case "font": Theme.ask = true; res = Theme.font(unb64(arg)); log("font " + res); break;
+                case "renumber": Theme.ask = !arg.equals("quiet"); res = Theme.renumber(); log("renumber " + res); break;
                 case "reset": conf.setProperty("vi", "0"); saveConf(); res = Theme.apply(Theme.defaultId()); break;
                 case "home":
                     res = Home.arrange(unb64(arg));
@@ -148,6 +151,12 @@ public final class Daemon {
             keep("secure", "assistant", "vn.toiuuxiaomi/vn.toiuuxiaomi.AssistActivity", s);
         }
         if (on("fcm")) guardFcm(s);
+        // Outside this list HyperOS freezes the app 5 seconds after the screen goes off, in the middle of its own repairs.
+        Set<String> free = list(run("settings", "get", "system", MILLET));
+        if (free.add("vn.toiuuxiaomi")) {
+            run("settings", "put", "system", MILLET, String.join(",", free));
+            s.append("own-free ");
+        }
         if (on("locale") && !run("getprop", "persist.sys.locale").trim().equals("vi-VN")) {
             run("settings", "put", "system", "system_locales", "vi-VN");
             run("cmd", "locale", "set-device-locale", "vi-VN");

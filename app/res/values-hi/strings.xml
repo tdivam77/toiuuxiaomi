@@ -22,7 +22,6 @@
     <string name="done">हो गया</string>
     <string name="failed">विफल: %1$s</string>
     <string name="remove">हटाएँ</string>
-    <string name="restore">वापस लाएँ</string>
     <string name="confirm">इस उपयोगकर्ता के लिए %1$s हटाएँ? आप इसे बाद में यहीं से वापस ला सकते हैं.</string>
     <string name="cancel">रद्द करें</string>
     <string name="installed">इंस्टॉल है</string>
@@ -38,7 +37,18 @@
     <string name="merge">थीम के साथ भाषा लागू करें</string>
     <string name="stock">डिफ़ॉल्ट थीम</string>
     <string name="push_apps">तुरंत सूचना पाने वाले ऐप</string>
-    <string name="status_setup">अभी सेट अप नहीं है. कंप्यूटर पर एक बार setup.ps1 चलाएँ.</string>
+    <string name="setup_go">जारी रखें</string>
+    <string name="setup_bg">चरण 1/3: ऐप को बैकग्राउंड में चलने दें.</string>
+    <string name="setup_dev">चरण 2/3: डेवलपर विकल्प चालू करने के लिए “OS version” पर 7 बार टैप करें, फिर यहाँ लौटें.</string>
+    <string name="setup_draw">सूचनाओं की अनुमति दें: कोड दिखते समय इस ऐप की सूचना में 6 अंक डालें.</string>
+    <string name="setup_pair">चरण 3/3: स्क्रीन शेयर करने की अनुमति दें, ताकि ऐप पेयरिंग कोड पढ़ सके (कुछ भी सेव या भेजा नहीं जाता). फिर “USB debugging (Security settings)” और “Wireless debugging” चालू करें, “Wireless debugging” खोलें और “Pair device with pairing code” पर टैप करें. बाकी काम ऐप करेगा.</string>
+    <string name="setup_watch">पेयरिंग कोड का इंतज़ार है</string>
+    <string name="setup_manual">कोड खुद डालें</string>
+    <string name="setup_type">Wireless debugging → Pair device with pairing code. 6 अंक यहाँ डालें:</string>
+    <string name="setup_pairing">सेट अप हो रहा है, लगभग 20 सेकंड...</string>
+    <string name="setup_wrong">कोड गलत है. पेयरिंग कोड फिर से खोलें और नए अंक डालें.</string>
+    <string name="setup_none">पेयरिंग कोड नहीं मिला. अंक डालते समय “Pair device with pairing code” खुला रखें.</string>
+    <string name="setup_secure">डेवलपर विकल्प में “USB debugging (Security settings)” चालू करें, फिर दोबारा पेयर करें.</string>
     <string name="ready_sub">नीचे की हर चीज़ बदली जा सकती है</string>
     <string name="off_title">कनेक्ट नहीं है</string>
     <string name="setup_title">सेट अप नहीं है</string>
@@ -114,7 +124,7 @@
     <string name="font">फ़ॉन्ट</string>
     <string name="font_sub">पूरे फ़ोन का फ़ॉन्ट बदलता है</string>
     <string name="font_stock">डिफ़ॉल्ट</string>
-    <string name="font_sample">%1$s  नमूना 123</string>
+    <string name="font_sample">सुप्रभात, 08:45</string>
     <string name="font_file">Download से .ttf फ़ाइल चुनें...</string>
     <string name="no_file">Download में कोई .%1$s फ़ाइल नहीं है</string>
     <string name="g_misc">अन्य</string>
@@ -150,7 +160,6 @@
     <string name="guide">इस्तेमाल कैसे करें</string>
     <string name="guide_sub">हर हिस्सा क्या करता है</string>
     <string name="dev_off">डेवलपर विकल्प बंद करें</string>
-    <string name="dev_off_sub">पहले USB डीबगिंग और बाकी स्विच</string>
     <string name="dev_off_go">बंद करें</string>
     <string-array name="guide">
         <item>होम स्क्रीन: नीचे की रेखा दबाए रखें। ऐप के अंदर: रेखा पर टैप करें, जब वह चमके तो फिर टैप करें। कहीं भी: पावर बटन दबाए रखें।</item>

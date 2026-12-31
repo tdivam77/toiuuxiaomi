@@ -59,6 +59,7 @@ final class Push {
         ping(60_000);
         // A screen that stays on for hours is only switched on once.
         if (c.getSystemService(android.os.PowerManager.class).isInteractive()) used();
+        if (Link.gone(c)) new Thread(() -> Link.putBack(c)).start();
         long every = quiet() ? NIGHT : DAY;
         // A window lets Android line this up with other wake-ups instead of waking the phone just for us.
         c.getSystemService(AlarmManager.class).setWindow(AlarmManager.ELAPSED_REALTIME_WAKEUP,

@@ -22,7 +22,6 @@
     <string name="done">Готово</string>
     <string name="failed">Ошибка: %1$s</string>
     <string name="remove">Удалить</string>
-    <string name="restore">Восстановить</string>
     <string name="confirm">Удалить %1$s для этого пользователя? Позже приложение можно восстановить здесь.</string>
     <string name="cancel">Отмена</string>
     <string name="installed">Установлено</string>
@@ -38,7 +37,18 @@
     <string name="merge">Применить язык вместе с темой</string>
     <string name="stock">Стандартная тема</string>
     <string name="push_apps">Приложения с мгновенными уведомлениями</string>
-    <string name="status_setup">Ещё не настроено. Один раз запустите setup.ps1 на компьютере.</string>
+    <string name="setup_go">Продолжить</string>
+    <string name="setup_bg">Шаг 1 из 3: разрешите приложению работать в фоне.</string>
+    <string name="setup_dev">Шаг 2 из 3: нажмите «OS version» 7 раз, чтобы включить параметры разработчика, и вернитесь сюда.</string>
+    <string name="setup_draw">Разрешите уведомления: введите 6 цифр в уведомлении этого приложения, пока код на экране.</string>
+    <string name="setup_pair">Шаг 3 из 3: разрешите показ экрана, чтобы приложение прочитало код (ничего не сохраняется и не отправляется). Затем включите «USB debugging (Security settings)» и «Wireless debugging», откройте «Wireless debugging» и нажмите «Pair device with pairing code». Остальное приложение сделает само.</string>
+    <string name="setup_watch">Ожидание кода сопряжения</string>
+    <string name="setup_manual">Ввести код вручную</string>
+    <string name="setup_type">Wireless debugging → Pair device with pairing code. Введите 6 цифр здесь:</string>
+    <string name="setup_pairing">Настройка, около 20 секунд...</string>
+    <string name="setup_wrong">Неверный код. Откройте код ещё раз и введите новые цифры.</string>
+    <string name="setup_none">Код не найден. Не закрывайте «Pair device with pairing code», пока вводите цифры.</string>
+    <string name="setup_secure">Включите «USB debugging (Security settings)» в параметрах разработчика и повторите сопряжение.</string>
     <string name="ready_sub">Всё ниже можно изменить</string>
     <string name="off_title">Нет подключения</string>
     <string name="setup_title">Не настроено</string>
@@ -114,7 +124,7 @@
     <string name="font">Шрифт</string>
     <string name="font_sub">Меняет шрифт всего телефона</string>
     <string name="font_stock">Стандартный</string>
-    <string name="font_sample">%1$s  Пример 123</string>
+    <string name="font_sample">Доброе утро, 08:45</string>
     <string name="font_file">Выбрать файл .ttf в Download...</string>
     <string name="no_file">В папке Download нет файла .%1$s</string>
     <string name="g_misc">Разное</string>
@@ -150,7 +160,6 @@
     <string name="guide">Как пользоваться</string>
     <string name="guide_sub">Что делает каждая часть</string>
     <string name="dev_off">Выключить «Для разработчиков»</string>
-    <string name="dev_off_sub">Сначала отладка по USB и остальные переключатели</string>
     <string name="dev_off_go">Выключить</string>
     <string-array name="guide">
         <item>Главный экран: удерживайте линию внизу. В приложении: коснитесь линии, а когда она засветится, коснитесь ещё раз. Везде: удерживайте кнопку питания.</item>

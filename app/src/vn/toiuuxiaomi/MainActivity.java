@@ -47,7 +47,7 @@ public final class MainActivity extends Activity {
     static boolean busy() { return shown != null && (!shown.stopped || shown.tasks.get() > 0); }
 
     private ScrollView main;
-    private TextView title, detail, act, anim, allowed;
+    private TextView title, detail, act, dev, anim, allowed;
     private ImageView sign;
     private View busy;
     private boolean connected;
@@ -64,7 +64,7 @@ public final class MainActivity extends Activity {
         setContentView(main);
         connect();
         if (!Link.prefs(this).contains("lang")) language();
-        else if (!Link.prefs(this).contains("guided")) guide();
+        else if (Setup.granted(this) && !Link.prefs(this).contains("guided")) guide();
     }
 
     @Override protected void onDestroy() {
@@ -142,17 +142,6 @@ public final class MainActivity extends Activity {
             anim.setText(next + "x");
         });
         add(c, a);
-        LinearLayout dev = Ui.row(this, R.drawable.ic_power, R.string.dev_off, R.string.dev_off_sub, Ui.chevron(this));
-        dev.setOnClickListener(v -> new AlertDialog.Builder(this).setTitle(R.string.dev_off).setMessage(getResources().getStringArray(R.array.guide)[6])
-                .setNegativeButton(R.string.cancel, null).setPositiveButton(R.string.dev_off_go, (d, w) -> new Thread(() -> {
-                    String r;
-                    try { Link.devOff(this); r = getString(R.string.done); } catch (SecurityException e) { r = getString(R.string.status_setup); }
-                    // Anything but "ok", or the screen would connect again at once.
-                    why = "off";
-                    String t = r;
-                    runOnUiThread(() -> { Toast.makeText(this, t, Toast.LENGTH_LONG).show(); show(null); });
-                }).start()).show());
-        add(c, dev);
 
         c = section(root, R.string.apps);
         row(c, R.drawable.ic_folder, R.string.home, R.string.home_sub, v -> look(null));
@@ -223,6 +212,17 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams l = Ui.size(this, Ui.FILL, Ui.WRAP);
         l.topMargin = dp(14);
         card.addView(act = Ui.pill(this, R.string.start), l);
+        // Bank apps mind Developer options, and nothing here needs them once the phone is set up.
+        card.addView(dev = Ui.pill(this, R.string.dev_off), l);
+        dev.setOnClickListener(v -> new AlertDialog.Builder(this).setTitle(R.string.dev_off).setMessage(getResources().getStringArray(R.array.guide)[6])
+                .setNegativeButton(R.string.cancel, null).setPositiveButton(R.string.dev_off_go, (d, w) -> new Thread(() -> {
+                    String r;
+                    try { Link.devOff(this); r = getString(R.string.done); } catch (SecurityException e) { r = getString(R.string.setup_title); }
+                    // Anything but "ok", or the screen would connect again at once.
+                    why = "off";
+                    String t = r;
+                    runOnUiThread(() -> { Toast.makeText(this, t, Toast.LENGTH_LONG).show(); show(null); });
+                }).start()).show());
         return card;
     }
 
@@ -237,15 +237,16 @@ public final class MainActivity extends Activity {
         sign.setBackground(Ui.round(this, R.color.tint, 22));
         title.setText(job != null ? getString(R.string.working) : wait ? getString(R.string.connecting) : setup ? getString(R.string.setup_title)
                 : !connected ? getString(R.string.off_title) : gone ? getString(R.string.vi_gone) : getString(R.string.status_on));
-        detail.setText(job != null ? job : wait ? getString(R.string.connecting_sub) : setup ? getString(R.string.status_setup)
+        detail.setText(job != null ? job : wait ? getString(R.string.connecting_sub) : setup ? getString(Setup.step(this))
                 : !connected ? getString(R.string.status_off) : gone ? getString(R.string.vi_gone_sub) : getString(R.string.ready_sub));
         act.setVisibility(bad ? View.VISIBLE : View.GONE);
+        dev.setVisibility(!wait && !setup && android.provider.Settings.Global.getInt(getContentResolver(), "development_settings_enabled", 0) == 1 ? View.VISIBLE : View.GONE);
         // Coming back from the settings page connects again by itself.
-        String page = "no wifi".equals(why) ? android.provider.Settings.ACTION_WIFI_SETTINGS : !setup && !"no wireless debugging".equals(why) ? null
+        String page = "no wifi".equals(why) ? android.provider.Settings.ACTION_WIFI_SETTINGS : !"no wireless debugging".equals(why) ? null
                 : android.provider.Settings.Global.getInt(getContentResolver(), "development_settings_enabled", 0) == 1
                 ? android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS : android.provider.Settings.ACTION_DEVICE_INFO_SETTINGS;
-        act.setText(connected ? R.string.apply : page != null ? R.string.open_settings : R.string.start);
-        act.setOnClickListener(v -> { if (connected) work(getString(R.string.apply), this::again); else if (page != null) startActivity(new android.content.Intent(page)); else connect(); });
+        act.setText(connected ? R.string.apply : setup ? R.string.setup_go : page != null ? R.string.open_settings : R.string.start);
+        act.setOnClickListener(v -> { if (connected) work(getString(R.string.apply), this::again); else if (setup) Setup.next(this); else if (page != null) startActivity(new android.content.Intent(page)); else connect(); });
         for (View v : shell) {
             v.setEnabled(connected || why == null);
             v.setAlpha(v.isEnabled() ? 1f : 0.45f);
@@ -263,6 +264,16 @@ public final class MainActivity extends Activity {
             String r = "";
             try {
                 r = Link.ensure(this);
+                if (r.equals("not set up") && Setup.again(this)) r = Link.ensure(this);
+                if (r.equals("ok") && Link.prefs(this).getBoolean("fresh", false)) {
+                    android.util.Log.i("ToiUuXiaomi", "first repair: " + Link.repair(this));
+                    Link.prefs(this).edit().remove("fresh").commit();
+                }
+                // The pack inside a private build goes on by itself, once.
+                if (r.equals("ok") && !Link.prefs(this).getBoolean("ownDone", false) && Theme.bundled(getApplicationInfo().sourceDir)) {
+                    Link.prefs(this).edit().putBoolean("ownDone", true).commit();
+                    if (Link.prefs(this).getString("packed", "").isEmpty()) runOnUiThread(() -> work(getString(R.string.apply), this::again));
+                }
                 // An update can cost the app its autostart and the strip its place on the screen; the helper gives them back.
                 if (r.equals("ok") && Link.ask(this, "guard", 30_000) != null) Strip.sync(this);
             } finally { why = r; tasks.decrementAndGet(); }
@@ -280,6 +291,20 @@ public final class MainActivity extends Activity {
         boolean back = stopped;
         stopped = false;
         if (back) connect();
+    }
+
+    /** The questions of the system lie over this screen without stopping it. */
+    @Override protected void onResume() {
+        super.onResume();
+        if ("not set up".equals(why)) state();
+    }
+
+    @Override public void onRequestPermissionsResult(int what, String[] names, int[] results) {
+        if (what == Setup.EYE && results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) Setup.next(this);
+    }
+
+    @Override protected void onActivityResult(int what, int result, android.content.Intent data) {
+        if (what == Setup.EYE) Setup.answered(this, result, data);
     }
 
     private void close() {
@@ -308,6 +333,7 @@ public final class MainActivity extends Activity {
             getIntent().removeExtra("again");
             work(getString(R.string.apply), this::again);
         }
+        if ("not set up".equals(why) && !stopped && Link.prefs(this).contains("lang")) Setup.first(this);
         if (getIntent().getBooleanExtra("look", false)) {
             getIntent().removeExtra("look");
             Set<String> fresh = Home.fresh(this);
@@ -381,26 +407,45 @@ public final class MainActivity extends Activity {
 
     private static final String[] FONTS = {"googlesans", "inter", "nunito", "montserrat"}, FONT_NAMES = {"Google Sans", "Inter", "Nunito", "Montserrat"};
 
-    /** Each name is drawn in its own font. The last row takes a file of the user's. */
+    /** Each sample is drawn in its own font. Files the user has chosen before stay in the list; the last row takes a new one. */
     private void fonts() {
         LinearLayout box = Ui.box(this, true);
         box.setPadding(0, dp(8), 0, 0);
-        AlertDialog d = new AlertDialog.Builder(this).setTitle(R.string.font).setView(box).setNegativeButton(R.string.cancel, null).create();
-        for (int i = -1; i <= FONTS.length; i++) {
-            int n = i;
-            TextView t = Ui.text(this, getString(R.string.font_sample, i < 0 ? getString(R.string.font_stock) : i < FONTS.length ? FONT_NAMES[i] : ""), 18, R.color.text, false);
-            if (i == FONTS.length) t.setText(R.string.font_file);
-            else if (i >= 0) t.setTypeface(android.graphics.Typeface.createFromAsset(getAssets(), FONTS[i] + ".ttf"));
-            t.setPadding(dp(24), dp(14), dp(24), dp(14));
-            t.setBackground(Ui.press(this, null));
-            t.setOnClickListener(v -> {
-                d.dismiss();
-                if (n == FONTS.length) choose(R.string.font, "font", "ttf");
-                else work(getString(R.string.font), () -> ask("font " + (n < 0 ? "" : Base64.encodeToString(("asset:" + FONTS[n]).getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP)), 120_000));
-            });
-            box.addView(t);
+        ScrollView all = new ScrollView(this);
+        all.addView(box);
+        AlertDialog d = new AlertDialog.Builder(this).setTitle(R.string.font).setView(all).setNegativeButton(R.string.cancel, null).create();
+        // The usual typeface would show the font in use, not the one of the system.
+        fontRow(box, d, getString(R.string.font_stock), new android.graphics.Typeface.Builder(new java.io.File("/system/fonts/MiSansVF.ttf")).build(), "");
+        java.io.File[] own = Theme.OWN_FONTS.listFiles((dir, n) -> n.toLowerCase(Locale.ROOT).endsWith(".ttf"));
+        if (own != null) {
+            java.util.Arrays.sort(own);
+            for (java.io.File f : own) try {
+                fontRow(box, d, f.getName().substring(0, f.getName().length() - 4).replaceAll("[-_]+", " "), android.graphics.Typeface.createFromFile(f), f.getPath());
+            } catch (RuntimeException ignored) { }
         }
+        for (int i = 0; i < FONTS.length; i++)
+            fontRow(box, d, FONT_NAMES[i], new android.graphics.Typeface.Builder(getAssets(), FONTS[i] + ".ttf").setFontVariationSettings("'wght' 400").build(), "asset:" + FONTS[i]);
+        TextView t = Ui.text(this, getString(R.string.font_file), 16, R.color.accent, true);
+        t.setPadding(dp(24), dp(16), dp(24), dp(16));
+        t.setBackground(Ui.press(this, null));
+        t.setOnClickListener(v -> { d.dismiss(); choose(R.string.font, "font", "ttf"); });
+        box.addView(t);
         d.show();
+    }
+
+    private void fontRow(LinearLayout box, AlertDialog d, String name, android.graphics.Typeface face, String what) {
+        LinearLayout r = Ui.box(this, true);
+        r.setPadding(dp(24), dp(10), dp(24), dp(10));
+        r.setBackground(Ui.press(this, null));
+        r.addView(Ui.text(this, name, 13, R.color.sub, false));
+        TextView t = Ui.text(this, getString(R.string.font_sample), 20, R.color.text, false);
+        if (face != null) t.setTypeface(face);
+        r.addView(t);
+        r.setOnClickListener(v -> {
+            d.dismiss();
+            work(getString(R.string.font), () -> ask("font " + Base64.encodeToString(what.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP), 120_000));
+        });
+        box.addView(r);
     }
 
     /** Shows which app goes to which folder and lets the user change that before anything moves. */
@@ -484,6 +529,7 @@ public final class MainActivity extends Activity {
 
     private String again() {
         String r = ask("apply", 120_000);
+        if (Theme.NO_PACK.equals(r)) { runOnUiThread(() -> choose(R.string.pack, "pack", "mtz")); return "=" + getString(R.string.pack); }
         Link.tell(this);
         return r;
     }
@@ -501,8 +547,11 @@ public final class MainActivity extends Activity {
             }
             if (paths.isEmpty()) { runOnUiThread(() -> Toast.makeText(this, getString(R.string.no_file, kind), Toast.LENGTH_LONG).show()); return; }
             runOnUiThread(() -> new AlertDialog.Builder(this).setTitle(label)
-                    .setItems(names.toArray(new String[0]), (d, n) -> work(getString(label), () -> ask(command + " "
-                            + Base64.encodeToString(paths.get(n).getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP), 120_000)))
+                    .setItems(names.toArray(new String[0]), (d, n) -> work(getString(label), () -> {
+                        String done = ask(command + " " + Base64.encodeToString(paths.get(n).getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP), 120_000);
+                        // Whoever picks a pack wants to see it.
+                        return command.equals("pack") && "ok".equals(done) ? again() : done;
+                    }))
                     .setNegativeButton(R.string.cancel, null).show());
         }).start();
     }

@@ -22,7 +22,6 @@
     <string name="done">完了</string>
     <string name="failed">失敗しました：%1$s</string>
     <string name="remove">削除</string>
-    <string name="restore">復元</string>
     <string name="confirm">このユーザーから %1$s を削除しますか？後でここから復元できます。</string>
     <string name="cancel">キャンセル</string>
     <string name="installed">インストール済み</string>
@@ -38,7 +37,18 @@
     <string name="merge">テーマと一緒に言語を適用</string>
     <string name="stock">標準テーマ</string>
     <string name="push_apps">すぐに通知するアプリ</string>
-    <string name="status_setup">未設定です。PC で setup.ps1 を一度実行してください。</string>
+    <string name="setup_go">続ける</string>
+    <string name="setup_bg">ステップ 1/3：アプリのバックグラウンド実行を許可してください。</string>
+    <string name="setup_dev">ステップ 2/3：「OS version」を 7 回タップして開発者向けオプションを有効にし、ここに戻ってください。</string>
+    <string name="setup_draw">通知を許可してください。コードが表示されている間に、このアプリの通知に 6 桁の数字を入力します。</string>
+    <string name="setup_pair">ステップ 3/3：アプリがペア設定コードを読み取れるように画面の共有を許可してください（保存も送信もしません）。次に「USB debugging (Security settings)」と「Wireless debugging」をオンにし、「Wireless debugging」を開いて「Pair device with pairing code」をタップします。残りはアプリが行います。</string>
+    <string name="setup_watch">ペア設定コードを待っています</string>
+    <string name="setup_manual">コードを自分で入力</string>
+    <string name="setup_type">Wireless debugging → Pair device with pairing code。6 桁の数字をここに入力：</string>
+    <string name="setup_pairing">設定中です（約 20 秒）…</string>
+    <string name="setup_wrong">コードが違います。ペア設定コードをもう一度開き、新しい数字を入力してください。</string>
+    <string name="setup_none">ペア設定コードが見つかりません。入力中は「Pair device with pairing code」を開いたままにしてください。</string>
+    <string name="setup_secure">開発者向けオプションで「USB debugging (Security settings)」をオンにし、もう一度ペア設定してください。</string>
     <string name="ready_sub">以下の項目はすべて変更できます</string>
     <string name="off_title">未接続</string>
     <string name="setup_title">未設定</string>
@@ -114,7 +124,7 @@
     <string name="font">フォント</string>
     <string name="font_sub">端末全体のフォントを変更します</string>
     <string name="font_stock">標準</string>
-    <string name="font_sample">%1$s  サンプル 123</string>
+    <string name="font_sample">おはようございます 08:45</string>
     <string name="font_file">Download の .ttf ファイルを選択…</string>
     <string name="no_file">Download に .%1$s ファイルがありません</string>
     <string name="g_misc">その他</string>
@@ -150,7 +160,6 @@
     <string name="guide">使い方</string>
     <string name="guide_sub">各機能の説明</string>
     <string name="dev_off">開発者向けオプションをオフ</string>
-    <string name="dev_off_sub">先に USB デバッグなどをオフにします</string>
     <string name="dev_off_go">オフにする</string>
     <string-array name="guide">
         <item>ホーム画面: 下の線を長押し。アプリ内: 線をタップし、光ったらもう一度タップ。どこでも: 電源ボタンを長押し。</item>

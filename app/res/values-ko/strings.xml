@@ -22,7 +22,6 @@
     <string name="done">완료</string>
     <string name="failed">실패: %1$s</string>
     <string name="remove">삭제</string>
-    <string name="restore">복원</string>
     <string name="confirm">이 사용자에서 %1$s 앱을 삭제할까요? 나중에 여기에서 복원할 수 있습니다.</string>
     <string name="cancel">취소</string>
     <string name="installed">설치됨</string>
@@ -38,7 +37,18 @@
     <string name="merge">테마와 함께 언어 적용</string>
     <string name="stock">기본 테마</string>
     <string name="push_apps">알림을 즉시 받는 앱</string>
-    <string name="status_setup">아직 설정되지 않았습니다. PC에서 setup.ps1을 한 번 실행하세요.</string>
+    <string name="setup_go">계속</string>
+    <string name="setup_bg">1/3단계: 앱이 백그라운드에서 실행되도록 허용하세요.</string>
+    <string name="setup_dev">2/3단계: ‘OS version’을 7번 탭하여 개발자 옵션을 켠 다음 여기로 돌아오세요.</string>
+    <string name="setup_draw">알림을 허용하세요. 코드가 표시되는 동안 이 앱의 알림에 6자리 숫자를 입력합니다.</string>
+    <string name="setup_pair">3/3단계: 앱이 페어링 코드를 읽을 수 있도록 화면 공유를 허용하세요(저장하거나 전송하지 않음). 그런 다음 ‘USB debugging (Security settings)’와 ‘Wireless debugging’을 켜고 ‘Wireless debugging’을 열어 ‘Pair device with pairing code’를 탭하세요. 나머지는 앱이 처리합니다.</string>
+    <string name="setup_watch">페어링 코드를 기다리는 중</string>
+    <string name="setup_manual">코드 직접 입력</string>
+    <string name="setup_type">Wireless debugging → Pair device with pairing code. 여기에 6자리 숫자 입력:</string>
+    <string name="setup_pairing">설정 중, 약 20초…</string>
+    <string name="setup_wrong">코드가 잘못되었습니다. 페어링 코드를 다시 열고 새 숫자를 입력하세요.</string>
+    <string name="setup_none">페어링 코드를 찾을 수 없습니다. 입력하는 동안 ‘Pair device with pairing code’ 창을 열어 두세요.</string>
+    <string name="setup_secure">개발자 옵션에서 ‘USB debugging (Security settings)’를 켠 다음 다시 페어링하세요.</string>
     <string name="ready_sub">아래 항목을 모두 변경할 수 있습니다</string>
     <string name="off_title">연결되지 않음</string>
     <string name="setup_title">설정되지 않음</string>
@@ -114,7 +124,7 @@
     <string name="font">글꼴</string>
     <string name="font_sub">휴대전화 전체의 글꼴을 변경합니다</string>
     <string name="font_stock">기본</string>
-    <string name="font_sample">%1$s  예시 123</string>
+    <string name="font_sample">좋은 아침입니다 08:45</string>
     <string name="font_file">Download에서 .ttf 파일 선택…</string>
     <string name="no_file">Download에 .%1$s 파일이 없습니다</string>
     <string name="g_misc">기타</string>
@@ -150,7 +160,6 @@
     <string name="guide">사용 방법</string>
     <string name="guide_sub">각 기능 설명</string>
     <string name="dev_off">개발자 옵션 끄기</string>
-    <string name="dev_off_sub">USB 디버깅 등 다른 스위치를 먼저 끕니다</string>
     <string name="dev_off_go">끄기</string>
     <string-array name="guide">
         <item>홈 화면: 아래 선을 길게 누르세요. 앱 안: 선을 누르고, 빛나면 한 번 더 누르세요. 어디서나: 전원 버튼을 길게 누르세요.</item>

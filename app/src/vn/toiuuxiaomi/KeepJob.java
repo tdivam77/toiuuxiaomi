@@ -36,7 +36,7 @@ public final class KeepJob extends JobService {
     @Override public boolean onStartJob(JobParameters p) {
         new Thread(() -> {
             Strip.sync(this);
-            Link.tell(this);
+            Link.putBack(this);
             Update.daily(this);
             if (!getSystemService(android.os.PowerManager.class).isInteractive() || Link.outdated(this)) repair(this, true);
             jobFinished(p, false);

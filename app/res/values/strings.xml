@@ -7,7 +7,6 @@
     <string name="power">Hold the power key</string>
     <string name="keep">Notifications</string>
     <string name="fcm">Keep push notifications</string>
-    <string name="vi">Keep the language pack applied</string>
     <string name="locale">Keep the system Vietnamese</string>
     <string name="vi_channel">Language pack</string>
     <string name="vi_gone">The Themes app has removed the language pack</string>
@@ -23,7 +22,6 @@
     <string name="done">Done</string>
     <string name="failed">Failed: %1$s</string>
     <string name="remove">Remove</string>
-    <string name="restore">Restore</string>
     <string name="confirm">Remove %1$s for this user? You can restore it here later.</string>
     <string name="cancel">Cancel</string>
     <string name="installed">Installed</string>
@@ -40,7 +38,18 @@
     <string name="merge">Apply language with a theme</string>
     <string name="stock">Default theme</string>
     <string name="push_apps">Apps notified at once</string>
-    <string name="status_setup">Not set up yet. Run setup.ps1 on a PC once.</string>
+    <string name="setup_go">Continue</string>
+    <string name="setup_bg">Step 1 of 3: let the app run in the background.</string>
+    <string name="setup_dev">Step 2 of 3: tap OS version 7 times to turn on Developer options, then come back here.</string>
+    <string name="setup_draw">Allow notifications: you type the 6 digits into a notification of this app while the code is shown.</string>
+    <string name="setup_pair">Step 3 of 3: allow screen sharing, so that the app can read the pairing code (nothing is saved or sent). Then turn on “USB debugging (Security settings)” and “Wireless debugging”, open “Wireless debugging” and tap “Pair device with pairing code”. The app does the rest.</string>
+    <string name="setup_watch">Waiting for the pairing code</string>
+    <string name="setup_manual">Enter the code yourself</string>
+    <string name="setup_type">Wireless debugging → Pair device with pairing code. Enter the 6 digits here:</string>
+    <string name="setup_pairing">Setting up, about 20 seconds...</string>
+    <string name="setup_wrong">Wrong code. Open the pairing code again and enter the new digits.</string>
+    <string name="setup_none">No pairing code found. Keep “Pair device with pairing code” open while you enter it.</string>
+    <string name="setup_secure">Turn on “USB debugging (Security settings)” in Developer options, then pair again.</string>
     <string name="ready_sub">Everything below can be changed</string>
     <string name="off_title">Not connected</string>
     <string name="setup_title">Not set up</string>
@@ -119,7 +128,7 @@
     <string name="font">Font</string>
     <string name="font_sub">Changes the font of the whole phone</string>
     <string name="font_stock">Default</string>
-    <string name="font_sample">%1$s  Sample 123</string>
+    <string name="font_sample">Good morning, 08:45</string>
     <string name="font_file">Choose a .ttf file in Download...</string>
     <string name="no_file">There is no .%1$s file in Download</string>
     <string name="g_misc">Other</string>
@@ -155,7 +164,6 @@
     <string name="guide">How to use</string>
     <string name="guide_sub">What each part does</string>
     <string name="dev_off">Turn Developer options off</string>
-    <string name="dev_off_sub">USB debugging and the other switches go first</string>
     <string name="dev_off_go">Turn off</string>
     <string-array name="guide">
         <item>Home screen: hold the line at the bottom. Inside an app: tap the line, and when it lights up tap again. Anywhere: hold the power button.</item>

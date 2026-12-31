@@ -22,7 +22,6 @@
     <string name="done">เสร็จสิ้น</string>
     <string name="failed">ไม่สำเร็จ: %1$s</string>
     <string name="remove">ลบ</string>
-    <string name="restore">กู้คืน</string>
     <string name="confirm">ลบ %1$s สำหรับผู้ใช้นี้ใช่ไหม คุณกู้คืนได้ที่นี่ในภายหลัง</string>
     <string name="cancel">ยกเลิก</string>
     <string name="installed">ติดตั้งแล้ว</string>
@@ -38,7 +37,18 @@
     <string name="merge">ใช้ภาษาพร้อมกับธีม</string>
     <string name="stock">ธีมเริ่มต้น</string>
     <string name="push_apps">แอปที่แจ้งเตือนทันที</string>
-    <string name="status_setup">ยังไม่ได้ตั้งค่า โปรดเรียกใช้ setup.ps1 บนคอมพิวเตอร์หนึ่งครั้ง</string>
+    <string name="setup_go">ดำเนินการต่อ</string>
+    <string name="setup_bg">ขั้นที่ 1/3: อนุญาตให้แอปทำงานในเบื้องหลัง</string>
+    <string name="setup_dev">ขั้นที่ 2/3: แตะ “OS version” 7 ครั้งเพื่อเปิดตัวเลือกสำหรับนักพัฒนา แล้วกลับมาที่นี่</string>
+    <string name="setup_draw">อนุญาตการแจ้งเตือน: ป้อนตัวเลข 6 หลักในการแจ้งเตือนของแอปนี้ขณะที่รหัสแสดงอยู่</string>
+    <string name="setup_pair">ขั้นที่ 3/3: อนุญาตให้แชร์หน้าจอเพื่อให้แอปอ่านรหัสจับคู่ได้ (ไม่บันทึกและไม่ส่งต่อ) จากนั้นเปิด “USB debugging (Security settings)” และ “Wireless debugging” เข้า “Wireless debugging” แล้วแตะ “Pair device with pairing code” แอปจะทำส่วนที่เหลือเอง</string>
+    <string name="setup_watch">กำลังรอรหัสจับคู่</string>
+    <string name="setup_manual">ป้อนรหัสเอง</string>
+    <string name="setup_type">Wireless debugging → Pair device with pairing code ป้อนตัวเลข 6 หลักที่นี่:</string>
+    <string name="setup_pairing">กำลังตั้งค่า ประมาณ 20 วินาที...</string>
+    <string name="setup_wrong">รหัสไม่ถูกต้อง เปิดรหัสจับคู่อีกครั้งแล้วป้อนตัวเลขใหม่</string>
+    <string name="setup_none">ไม่พบรหัสจับคู่ เปิด “Pair device with pairing code” ค้างไว้ขณะป้อน</string>
+    <string name="setup_secure">เปิด “USB debugging (Security settings)” ในตัวเลือกสำหรับนักพัฒนา แล้วจับคู่อีกครั้ง</string>
     <string name="ready_sub">เปลี่ยนได้ทุกรายการด้านล่าง</string>
     <string name="off_title">ไม่ได้เชื่อมต่อ</string>
     <string name="setup_title">ยังไม่ได้ตั้งค่า</string>
@@ -114,7 +124,7 @@
     <string name="font">แบบอักษร</string>
     <string name="font_sub">เปลี่ยนแบบอักษรของทั้งเครื่อง</string>
     <string name="font_stock">ค่าเริ่มต้น</string>
-    <string name="font_sample">%1$s  ตัวอย่าง 123</string>
+    <string name="font_sample">สวัสดีตอนเช้า 08:45</string>
     <string name="font_file">เลือกไฟล์ .ttf ใน Download...</string>
     <string name="no_file">ไม่มีไฟล์ .%1$s ใน Download</string>
     <string name="g_misc">อื่นๆ</string>
@@ -150,7 +160,6 @@
     <string name="guide">วิธีใช้</string>
     <string name="guide_sub">แต่ละส่วนทำอะไร</string>
     <string name="dev_off">ปิดตัวเลือกสำหรับนักพัฒนา</string>
-    <string name="dev_off_sub">ปิดการแก้ไขข้อบกพร่อง USB และสวิตช์อื่นก่อน</string>
     <string name="dev_off_go">ปิด</string>
     <string-array name="guide">
         <item>หน้าจอหลัก: กดเส้นด้านล่างค้างไว้ ในแอป: แตะเส้น เมื่อเส้นสว่างให้แตะอีกครั้ง ทุกที่: กดปุ่มเปิดปิดค้างไว้</item>

@@ -22,7 +22,6 @@
     <string name="done">完成</string>
     <string name="failed">失敗：%1$s</string>
     <string name="remove">移除</string>
-    <string name="restore">還原</string>
     <string name="confirm">要為此使用者移除 %1$s 嗎？之後可在此處還原。</string>
     <string name="cancel">取消</string>
     <string name="installed">已安裝</string>
@@ -38,7 +37,18 @@
     <string name="merge">隨主題套用語言</string>
     <string name="stock">預設主題</string>
     <string name="push_apps">即時接收通知的應用程式</string>
-    <string name="status_setup">尚未設定。請在電腦上執行一次 setup.ps1。</string>
+    <string name="setup_go">繼續</string>
+    <string name="setup_bg">第 1 步（共 3 步）：允許本應用程式在背景執行。</string>
+    <string name="setup_dev">第 2 步（共 3 步）：連續點按「OS 版本」7 次以開啟開發人員選項，然後返回此處。</string>
+    <string name="setup_draw">請允許通知：配對碼顯示期間，下拉通知欄，在本應用程式的通知中輸入 6 位數字。</string>
+    <string name="setup_pair">第 3 步（共 3 步）：允許分享螢幕，以便本應用程式讀取配對碼（不儲存，不傳送）。然後開啟「USB 偵錯（安全設定）」和「無線偵錯」，進入「無線偵錯」，點按「使用配對碼配對裝置」。其餘由本應用程式完成。</string>
+    <string name="setup_watch">正在等待配對碼</string>
+    <string name="setup_manual">手動輸入配對碼</string>
+    <string name="setup_type">無線偵錯 → 使用配對碼配對裝置。在此輸入 6 位數字：</string>
+    <string name="setup_pairing">正在設定，約需 20 秒…</string>
+    <string name="setup_wrong">配對碼錯誤。請重新開啟配對碼並輸入新的數字。</string>
+    <string name="setup_none">找不到配對碼。輸入時請保持「使用配對碼配對裝置」視窗開啟。</string>
+    <string name="setup_secure">請在開發人員選項中開啟「USB 偵錯（安全設定）」，然後重新配對。</string>
     <string name="ready_sub">以下項目皆可變更</string>
     <string name="off_title">未連線</string>
     <string name="setup_title">未設定</string>
@@ -114,7 +124,7 @@
     <string name="font">字型</string>
     <string name="font_sub">變更整支手機的字型</string>
     <string name="font_stock">預設</string>
-    <string name="font_sample">%1$s  範例文字 123</string>
+    <string name="font_sample">早安 08:45</string>
     <string name="font_file">選擇 Download 中的 .ttf 檔案…</string>
     <string name="no_file">Download 中沒有 .%1$s 檔案</string>
     <string name="g_misc">其他</string>
@@ -150,7 +160,6 @@
     <string name="guide">使用說明</string>
     <string name="guide_sub">各項功能的用法</string>
     <string name="dev_off">關閉開發人員選項</string>
-    <string name="dev_off_sub">先關閉 USB 偵錯等開關</string>
     <string name="dev_off_go">關閉</string>
     <string-array name="guide">
         <item>主畫面：長按底部橫線。應用程式內：點一下橫線，亮起後再點一下。任何地方：長按電源鍵。</item>

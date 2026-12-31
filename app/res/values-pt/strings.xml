@@ -22,7 +22,6 @@
     <string name="done">Concluído</string>
     <string name="failed">Falha: %1$s</string>
     <string name="remove">Remover</string>
-    <string name="restore">Restaurar</string>
     <string name="confirm">Remover %1$s para este usuário? Você pode restaurar aqui depois.</string>
     <string name="cancel">Cancelar</string>
     <string name="installed">Instalado</string>
@@ -38,7 +37,18 @@
     <string name="merge">Aplicar idioma com um tema</string>
     <string name="stock">Tema padrão</string>
     <string name="push_apps">Apps notificados na hora</string>
-    <string name="status_setup">Ainda não configurado. Execute setup.ps1 em um PC uma vez.</string>
+    <string name="setup_go">Continuar</string>
+    <string name="setup_bg">Etapa 1 de 3: permita que o app funcione em segundo plano.</string>
+    <string name="setup_dev">Etapa 2 de 3: toque em “OS version” 7 vezes para ativar as opções do desenvolvedor e volte aqui.</string>
+    <string name="setup_draw">Permita notificações: digite os 6 números na notificação deste app enquanto o código aparece.</string>
+    <string name="setup_pair">Etapa 3 de 3: permita compartilhar a tela para o app ler o código (nada é salvo nem enviado). Depois ative “USB debugging (Security settings)” e “Wireless debugging”, abra “Wireless debugging” e toque em “Pair device with pairing code”. O app faz o resto.</string>
+    <string name="setup_watch">Aguardando o código de pareamento</string>
+    <string name="setup_manual">Digitar o código</string>
+    <string name="setup_type">Wireless debugging → Pair device with pairing code. Digite os 6 números aqui:</string>
+    <string name="setup_pairing">Configurando, cerca de 20 segundos...</string>
+    <string name="setup_wrong">Código errado. Abra o código de novo e digite os novos números.</string>
+    <string name="setup_none">Código não encontrado. Deixe “Pair device with pairing code” aberto enquanto digita.</string>
+    <string name="setup_secure">Ative “USB debugging (Security settings)” nas opções do desenvolvedor e pareie de novo.</string>
     <string name="ready_sub">Tudo abaixo pode ser alterado</string>
     <string name="off_title">Sem conexão</string>
     <string name="setup_title">Não configurado</string>
@@ -114,7 +124,7 @@
     <string name="font">Fonte</string>
     <string name="font_sub">Muda a fonte do telefone inteiro</string>
     <string name="font_stock">Padrão</string>
-    <string name="font_sample">%1$s  Exemplo 123</string>
+    <string name="font_sample">Bom dia, 08:45</string>
     <string name="font_file">Escolher um arquivo .ttf em Download...</string>
     <string name="no_file">Não há nenhum arquivo .%1$s em Download</string>
     <string name="g_misc">Outros</string>
@@ -150,7 +160,6 @@
     <string name="guide">Como usar</string>
     <string name="guide_sub">O que cada parte faz</string>
     <string name="dev_off">Desativar Opções do desenvolvedor</string>
-    <string name="dev_off_sub">Primeiro a depuração USB e os outros botões</string>
     <string name="dev_off_go">Desativar</string>
     <string-array name="guide">
         <item>Tela inicial: segure a linha inferior. Dentro de um app: toque na linha e, quando ela acender, toque de novo. Em qualquer lugar: segure o botão liga/desliga.</item>

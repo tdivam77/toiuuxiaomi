@@ -1,7 +1,7 @@
 # One-command setup. Connect the phone with USB debugging on, unlock it, then run:
-#   powershell -ExecutionPolicy Bypass -File setup.ps1 [-Pack language.mtz]
+#   powershell -ExecutionPolicy Bypass -File setup.ps1 [-Pack language.mtz] [-Fonts folder with your own .ttf files]
 # The phone asks twice: to install the app, and to always allow its key. Nothing else to do.
-param([string]$Pack, [string]$Adb = 'adb')
+param([string]$Pack, [string]$Adb = 'adb', [string]$Fonts)
 $ErrorActionPreference = 'Continue'; $p = 'vn.toiuuxiaomi'; $d = '/data/local/tmp/toiuuxiaomi'
 function Shell($c) { & $Adb shell $c }
 function Bridge($m, $a) { Shell "content call --uri content://$p.bridge --method $m --arg '$a'" }
@@ -37,5 +37,11 @@ if ($Pack) {
     & $Adb push $Pack "$d/language.mtz" | Out-Null
     $r = Shell "CLASSPATH=`$(pm path $p | cut -d: -f2) app_process /system/bin $p.Daemon merge" | Out-String
     if ($r.Trim() -ne 'ok') { throw "Language pack: $r" }
+}
+# The app lists these beside its own fonts. They stay on this phone.
+if ($Fonts -and (Test-Path $Fonts)) {
+    Shell "mkdir -p $d/fonts" | Out-Null
+    Get-ChildItem $Fonts -Filter *.ttf | ForEach-Object { & $Adb push $_.FullName "$d/fonts/" | Out-Null }
+    Shell "chmod 755 $d/fonts; chmod 644 $d/fonts/*.ttf" | Out-Null
 }
 Write-Host 'Done. You may now turn Developer options off.'

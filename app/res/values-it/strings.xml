@@ -22,7 +22,6 @@
     <string name="done">Fatto</string>
     <string name="failed">Operazione non riuscita: %1$s</string>
     <string name="remove">Rimuovi</string>
-    <string name="restore">Ripristina</string>
     <string name="confirm">Rimuovere %1$s per questo utente? Potrai ripristinarla qui in seguito.</string>
     <string name="cancel">Annulla</string>
     <string name="installed">Installata</string>
@@ -38,7 +37,18 @@
     <string name="merge">Applica la lingua con un tema</string>
     <string name="stock">Tema predefinito</string>
     <string name="push_apps">App avvisate subito</string>
-    <string name="status_setup">Non ancora configurato. Esegui setup.ps1 una volta su un PC.</string>
+    <string name="setup_go">Continua</string>
+    <string name="setup_bg">Passaggio 1 di 3: consenti all’app di funzionare in background.</string>
+    <string name="setup_dev">Passaggio 2 di 3: tocca 7 volte “OS version” per attivare le Opzioni sviluppatore, poi torna qui.</string>
+    <string name="setup_draw">Consenti le notifiche: inserisci le 6 cifre nella notifica di questa app mentre il codice è visualizzato.</string>
+    <string name="setup_pair">Passaggio 3 di 3: consenti la condivisione dello schermo, così l’app può leggere il codice (nulla viene salvato o inviato). Poi attiva “USB debugging (Security settings)” e “Wireless debugging”, apri “Wireless debugging” e tocca “Pair device with pairing code”. Al resto pensa l’app.</string>
+    <string name="setup_watch">In attesa del codice di accoppiamento</string>
+    <string name="setup_manual">Inserisci il codice a mano</string>
+    <string name="setup_type">Wireless debugging → Pair device with pairing code. Inserisci qui le 6 cifre:</string>
+    <string name="setup_pairing">Configurazione, circa 20 secondi...</string>
+    <string name="setup_wrong">Codice errato. Riapri il codice di accoppiamento e inserisci le nuove cifre.</string>
+    <string name="setup_none">Codice non trovato. Tieni aperto “Pair device with pairing code” mentre lo inserisci.</string>
+    <string name="setup_secure">Attiva “USB debugging (Security settings)” nelle Opzioni sviluppatore, poi ripeti l’accoppiamento.</string>
     <string name="ready_sub">Tutto qui sotto si può modificare</string>
     <string name="off_title">Non connesso</string>
     <string name="setup_title">Non configurato</string>
@@ -114,7 +124,7 @@
     <string name="font">Carattere</string>
     <string name="font_sub">Cambia il carattere di tutto il telefono</string>
     <string name="font_stock">Predefinito</string>
-    <string name="font_sample">%1$s  Esempio 123</string>
+    <string name="font_sample">Buongiorno, 08:45</string>
     <string name="font_file">Scegli un file .ttf in Download...</string>
     <string name="no_file">Non ci sono file .%1$s in Download</string>
     <string name="g_misc">Altro</string>
@@ -150,7 +160,6 @@
     <string name="guide">Come si usa</string>
     <string name="guide_sub">A cosa serve ogni parte</string>
     <string name="dev_off">Disattiva Opzioni sviluppatore</string>
-    <string name="dev_off_sub">Prima il debug USB e gli altri interruttori</string>
     <string name="dev_off_go">Disattiva</string>
     <string-array name="guide">
         <item>Schermata Home: tieni premuta la linea in basso. In un’app: tocca la linea e, quando si illumina, toccala ancora. Ovunque: tieni premuto il tasto di accensione.</item>

@@ -117,7 +117,7 @@ final class Link {
         String d = on(c, "fcm") ? allow(c) : "ok";
         if (!"ok".equals(a) || !"ok".equals(b) || !"ok".equals(d)) return "helper did not answer";
         if (outdated(c)) {
-            String t = ask(c, "renumber", 180_000);
+            String t = ask(c, lit(c) ? "renumber" : "renumber quiet", 180_000);
             if ("other theme".equals(t)) prefs(c).edit().remove("packed").commit();
             else if (!"ok".equals(t)) return "language pack: " + t;
         }
@@ -148,19 +148,69 @@ final class Link {
         return want == 0 ? now == 0 : now != want;
     }
 
+    static boolean lit(Context c) { return c.getSystemService(android.os.PowerManager.class).isInteractive(); }
+
     /**
-     * The user has put on another theme: merges the language into it, once per theme. An empty theme folder is left to the
-     * notification, because the licence check of HyperOS may have emptied it and would only do so again.
+     * The user has put on another theme: merges the language into it, once per theme. An empty theme folder is the work of HyperOS,
+     * which checks 30 minutes after a start and every 8 hours from then on: the pack goes back once the screen is off, so that
+     * nobody has to tap or wait. Shares its lock with KeepJob.repair, because either one ends the helper when it has finished.
      */
-    static synchronized void putBack(Context c) {
-        // While the app is open it does this work itself.
-        if (gone(c) && !MainActivity.busy() && Theme.otherThemeActive() && prefs(c).getLong("tried", -1) != packSize()) {
-            prefs(c).edit().putLong("tried", packSize()).commit();
-            if (ensure(c).equals("ok")) ask(c, "apply", 120_000);
-            ask(c, "stop", 3000);
-            release(c);
+    static void putBack(Context c) {
+        synchronized (KeepJob.class) {
+            // While the app is open it does this work itself.
+            if (gone(c) && !MainActivity.busy()) {
+                if (!Theme.otherThemeActive()) {
+                    // Strip comes back here when the screen goes off or Wi-Fi returns, Push and KeepJob now and then.
+                    if (lit(c) || !wifi(c) || !due(c) || !again(c)) return;
+                } else if (prefs(c).getLong("tried", -1) != packSize()) {
+                    prefs(c).edit().putLong("tried", packSize()).commit();
+                    if (ensure(c).equals("ok")) ask(c, "apply", 120_000);
+                    leave(c);
+                }
+            }
+            tell(c);
         }
-        tell(c);
+    }
+
+    /** False when it did not come to a try. */
+    private static boolean again(Context c) {
+        // Without this the processor falls asleep half way.
+        android.os.PowerManager.WakeLock w = c.getSystemService(android.os.PowerManager.class)
+                .newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "toiuuxiaomi:pack");
+        w.acquire(120_000);
+        try {
+            // The screen often goes off only for a moment.
+            SystemClock.sleep(5000);
+            if (lit(c) || !gone(c)) return false;
+            long now = System.currentTimeMillis();
+            prefs(c).edit().putInt("againTries", tries(c, now) + 1).putLong("againAt", now).commit();
+            String r = ensure(c);
+            if (r.equals("ok")) r = ask(c, "apply quiet", 90_000);
+            android.util.Log.i("ToiUuXiaomi", "pack put back: " + r);
+            leave(c);
+            return true;
+        } finally {
+            if (w.isHeld()) w.release();
+        }
+    }
+
+    private static int tries(Context c, long now) {
+        long since = now - prefs(c).getLong("againAt", 0);
+        return since < 0 || since > 5 * 3_600_000L ? 0 : prefs(c).getInt("againTries", 0);
+    }
+
+    /** At once the first time, then after 10, 20, 40... minutes, so that a pack that does not hold cannot empty the battery. */
+    private static boolean due(Context c) {
+        long now = System.currentTimeMillis();
+        int n = tries(c, now);
+        return n == 0 || now - prefs(c).getLong("againAt", 0) >= Math.min(5L << n, 240) * 60_000L;
+    }
+
+    /** The user may have opened the app in the meantime, and then it still needs the helper. */
+    private static void leave(Context c) {
+        if (MainActivity.busy()) return;
+        ask(c, "stop", 3000);
+        release(c);
     }
 
     /** Says once that the pack is gone. */
@@ -184,7 +234,7 @@ final class Link {
         assist(c);
         String fcm = Settings.System.getString(r, "MILLET_NO_RESTRICT_APP");
         java.util.List<String> have = java.util.Arrays.asList((fcm == null ? "" : fcm).replace(" ", "").split(","));
-        return outdated(c) || on(c, "fcm") && silent(c) || on(c, "fcm") && !(have.contains("com.google.android.gms") && have.containsAll(pushWanted(c)))
+        return outdated(c) || !have.contains(c.getPackageName()) || on(c, "fcm") && silent(c) || on(c, "fcm") && !(have.contains("com.google.android.gms") && have.containsAll(pushWanted(c)))
                 || on(c, "power") && !"launch_google_search".equals(Settings.System.getString(r, "long_press_power_key"));
     }
 
@@ -284,17 +334,19 @@ final class Link {
      * adbd takes a random port. Its network announcement depends on the Wi-Fi router and often gets lost,
      * so look on the phone itself: closed loopback ports refuse at once and a full pass takes about a second.
      */
-    private static int findPort() {
+    static int findPort() {
+        for (int p : Pair.open) if (Adb.probe(p)) return p;
         long end = SystemClock.elapsedRealtime() + 8000;
         while (SystemClock.elapsedRealtime() < end) {
             SystemClock.sleep(300);
-            int p = scan();
+            int p = scan(Adb::probe);
             if (p > 0) return p;
         }
         return 0;
     }
 
-    private static int scan() {
+    /** The first open loopback port that passes the test. */
+    static int scan(java.util.function.IntPredicate test) {
         java.util.concurrent.atomic.AtomicInteger next = new java.util.concurrent.atomic.AtomicInteger(30000), hit = new java.util.concurrent.atomic.AtomicInteger();
         Thread[] ts = new Thread[8];
         for (int i = 0; i < ts.length; i++) {
@@ -302,7 +354,7 @@ final class Link {
                 for (int from; hit.get() == 0 && (from = next.getAndAdd(64)) < 65536; )
                     for (int p = from; p < from + 64 && p < 65536 && hit.get() == 0; p++) {
                         try (Socket s = new Socket()) { s.connect(new InetSocketAddress(Adb.HOST, p), 200); } catch (Exception e) { continue; }
-                        if (Adb.probe(p)) hit.set(p);
+                        if (test.test(p)) hit.set(p);
                     }
             });
             ts[i].start();

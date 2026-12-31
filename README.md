@@ -14,25 +14,23 @@ App nhỏ cho máy Xiaomi chạy ROM Trung Quốc (HyperOS), không cần root. 
 - **Ngôn ngữ hệ thống**: ghép gói ngôn ngữ vào chủ đề đang dùng; đổi chủ đề khác thì app tự ghép lại (cần Wi-Fi, không áp dụng cho chủ đề trả phí). Gói ngôn ngữ phải tự làm, xem [Make a language pack](#make-a-language-pack).
 - **Màn hình chính**: gom app nằm rời vào thư mục thật của HyperOS theo từng loại; có app mới thì hỏi bạn có muốn sắp xếp không.
 - **App rác**: gỡ hoặc tắt app cài sẵn, khôi phục lại được.
-- **Font chữ**: Google Sans, Inter, Nunito, Montserrat hoặc file .ttf của bạn.
+- **Font chữ**: Google Sans, Inter, Nunito, Montserrat hoặc file .ttf của bạn (file đã chọn sẽ có sẵn trong danh sách ở lần sau).
 - **Cập nhật**: mỗi ngày so phiên bản với GitHub một lần và báo khi có bản mới.
 
 ### Cài đặt
 
-1. Trên điện thoại, bật Tùy chọn nhà phát triển, **Gỡ lỗi USB** và **Gỡ lỗi USB (Cài đặt bảo mật)**.
-2. Trên máy tính Windows, tải kho này về và cài [platform-tools](https://developer.android.com/tools/releases/platform-tools) của Google.
-3. Cắm cáp, mở khóa điện thoại rồi chạy:
+Không cần máy tính, chỉ cần Wi-Fi:
 
-   ```
-   powershell -ExecutionPolicy Bypass -File setup.ps1 -Adb duong\dan\adb.exe
-   ```
+1. Tải [ToiUuXiaomi.apk](https://github.com/tdivam77/toiuuxiaomi/raw/main/ToiUuXiaomi.apk) về điện thoại, cài và mở app.
+2. Cho phép app chạy ngầm, rồi bấm **Tiếp tục** ở thẻ trên cùng. App chỉ từng bước: bật Tùy chọn nhà phát triển, rồi đồng ý chia sẻ màn hình để app tự đọc mã ghép nối. Hình chỉ nằm trong bộ nhớ lúc đọc, không lưu, không gửi đi đâu, và app tự ngừng khi ghép xong. Không muốn chia sẻ thì tự nhập mã.
+3. Trong Tùy chọn nhà phát triển, bật **USB debugging (Security settings)** và **Wireless debugging**, chạm vào **Wireless debugging** > **Pair device with pairing code**. App tự làm phần còn lại.
+4. Xong thì bấm **Tắt Tùy chọn nhà phát triển** ở trên cùng nếu muốn. Cử chỉ và thông báo vẫn chạy. Các mục khác cần Wi-Fi: app tự bật gỡ lỗi không dây trong lúc làm rồi tắt đi.
 
-   Điện thoại hỏi hai lần: cho cài app, và luôn cho phép khóa của app. Thêm `-Pack goi.mtz` nếu có gói ngôn ngữ.
-4. Xong thì có thể tắt Tùy chọn nhà phát triển. Cử chỉ và thông báo vẫn chạy. Các mục khác cần Wi-Fi: app tự bật gỡ lỗi không dây trong lúc làm rồi tắt đi.
+Cách khác, bằng máy tính Windows và cáp: bật cả **Gỡ lỗi USB**, tải kho này và [platform-tools](https://developer.android.com/tools/releases/platform-tools), rồi chạy `powershell -ExecutionPolicy Bypass -File setup.ps1 -Adb duong\dan\adb.exe`. Thêm `-Pack goi.mtz` nếu có gói ngôn ngữ.
 
 ### Giới hạn
 
-- HyperOS có thể gỡ gói ngôn ngữ một lúc sau khi khởi động lại máy. App sẽ hiện thông báo, bấm một lần để áp dụng lại.
+- HyperOS gỡ gói ngôn ngữ khoảng 30 phút sau khi khởi động máy và mỗi 8 giờ sau đó. App tự áp dụng lại khi màn hình tắt (cần Wi-Fi).
 - Một số app cài sẵn không gỡ được, app chỉ tắt chúng đi.
 
 ## English
@@ -47,27 +45,25 @@ A small app for Xiaomi phones on the China ROM (HyperOS). No root. Tested only o
 - **System language**: merges a language pack into the theme in use, and does it again by itself after you change the theme (needs Wi-Fi; not for paid themes). You make the pack yourself, see below.
 - **Home screen**: sorts loose apps into real HyperOS folders by kind, and offers to do so when you install a new app.
 - **Junk apps**: removes or turns off preinstalled apps, and can bring them back.
-- **Fonts**: Google Sans, Inter, Nunito, Montserrat or your own .ttf file.
+- **Fonts**: Google Sans, Inter, Nunito, Montserrat or your own .ttf file (a file you have chosen stays in the list).
 - **Updates**: compares its version with GitHub once a day and tells you about a newer one.
 
 The app itself speaks 18 languages.
 
 ### Install
 
-1. On the phone, turn on Developer options, **USB debugging** and **USB debugging (Security settings)**.
-2. On a Windows PC, download this repository and Google's [platform-tools](https://developer.android.com/tools/releases/platform-tools).
-3. Connect the cable, unlock the phone and run:
+No computer needed, only Wi-Fi:
 
-   ```
-   powershell -ExecutionPolicy Bypass -File setup.ps1 -Adb path\to\adb.exe
-   ```
+1. Download [ToiUuXiaomi.apk](https://github.com/tdivam77/toiuuxiaomi/raw/main/ToiUuXiaomi.apk) on the phone, install and open it.
+2. Let the app run in the background, then tap **Continue** in the card at the top. The app shows one step at a time: turn on Developer options, then allow screen sharing, so that it can read the pairing code itself. Pictures stay in memory while they are read, nothing is saved or sent, and it stops once paired. You can also enter the code yourself.
+3. In Developer options turn on **USB debugging (Security settings)** and **Wireless debugging**, tap **Wireless debugging** > **Pair device with pairing code**. The app does the rest.
+4. You may then tap **Turn Developer options off** at the top. Gestures and notifications keep working. The other features need Wi-Fi: the app turns wireless debugging on while it works and off again afterwards.
 
-   The phone asks twice: to install the app, and to always allow its key. Add `-Pack language.mtz` if you have a language pack.
-4. You may then turn Developer options off. Gestures and notifications keep working. The other features need Wi-Fi: the app turns wireless debugging on while it works and off again afterwards.
+Or with a Windows PC and a cable: turn on **USB debugging** too, download this repository and [platform-tools](https://developer.android.com/tools/releases/platform-tools), and run `powershell -ExecutionPolicy Bypass -File setup.ps1 -Adb path\to\adb.exe`. Add `-Pack language.mtz` if you have a language pack.
 
 ### Limits
 
-- HyperOS may take the language pack away some time after a restart. The app then shows a notification; one tap applies it again.
+- HyperOS takes the language pack away about 30 minutes after a start and every 8 hours after that. The app applies it again by itself once the screen is off (needs Wi-Fi).
 - Some preinstalled apps cannot be removed, only turned off.
 
 ### Make a language pack
@@ -80,7 +76,7 @@ The app itself speaks 18 languages.
 
 ### Build
 
-`build.ps1` needs a JDK, `android.jar` and build-tools in `toolchain/`. Your signing key is created on first use; never commit it.
+`build.ps1` needs a JDK, `android.jar` and build-tools in `toolchain/`. Your signing key is created on first use; never commit it. `build.ps1 -Own` puts your own `out/vi.mtz` and `out/fonts/*.ttf` inside a private APK, `out/ToiUuXiaomi-own.apk`; do not pass it on.
 
 ## Ủng hộ / Donate
 

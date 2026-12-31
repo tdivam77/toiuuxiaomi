@@ -22,7 +22,6 @@
     <string name="done">تم</string>
     <string name="failed">فشل: %1$s</string>
     <string name="remove">إزالة</string>
-    <string name="restore">استعادة</string>
     <string name="confirm">هل تريد إزالة %1$s لهذا المستخدم؟ يمكنك استعادته هنا لاحقًا.</string>
     <string name="cancel">إلغاء</string>
     <string name="installed">مثبّت</string>
@@ -38,7 +37,18 @@
     <string name="merge">تطبيق اللغة مع سمة</string>
     <string name="stock">السمة الافتراضية</string>
     <string name="push_apps">تطبيقات تصلها الإشعارات فورًا</string>
-    <string name="status_setup">لم يتم الإعداد بعد. شغّل setup.ps1 على الكمبيوتر مرة واحدة.</string>
+    <string name="setup_go">متابعة</string>
+    <string name="setup_bg">الخطوة 1 من 3: اسمح للتطبيق بالعمل في الخلفية.</string>
+    <string name="setup_dev">الخطوة 2 من 3: انقر على “OS version” سبع مرات لتفعيل خيارات المطوّرين، ثم ارجع إلى هنا.</string>
+    <string name="setup_draw">اسمح بالإشعارات: أدخل الأرقام الستة في إشعار هذا التطبيق أثناء ظهور الرمز.</string>
+    <string name="setup_pair">الخطوة 3 من 3: اسمح بمشاركة الشاشة ليقرأ التطبيق رمز الإقران (لا يُحفظ ولا يُرسل أي شيء). ثم فعّل “USB debugging (Security settings)” و“Wireless debugging”، وافتح “Wireless debugging” وانقر على “Pair device with pairing code”. وسيتولى التطبيق الباقي.</string>
+    <string name="setup_watch">في انتظار رمز الإقران</string>
+    <string name="setup_manual">إدخال الرمز يدويًا</string>
+    <string name="setup_type">Wireless debugging ← Pair device with pairing code. أدخل الأرقام الستة هنا:</string>
+    <string name="setup_pairing">جارٍ الإعداد، نحو 20 ثانية...</string>
+    <string name="setup_wrong">الرمز غير صحيح. افتح رمز الإقران مجددًا وأدخل الأرقام الجديدة.</string>
+    <string name="setup_none">لم يتم العثور على رمز إقران. أبقِ “Pair device with pairing code” مفتوحًا أثناء الإدخال.</string>
+    <string name="setup_secure">فعّل “USB debugging (Security settings)” في خيارات المطوّرين، ثم أعد الإقران.</string>
     <string name="ready_sub">يمكن تغيير كل ما يلي</string>
     <string name="off_title">غير متصل</string>
     <string name="setup_title">لم يتم الإعداد</string>
@@ -114,7 +124,7 @@
     <string name="font">الخط</string>
     <string name="font_sub">يغيّر خط الهاتف بالكامل</string>
     <string name="font_stock">الافتراضي</string>
-    <string name="font_sample">%1$s  نموذج 123</string>
+    <string name="font_sample">صباح الخير 08:45</string>
     <string name="font_file">اختيار ملف .ttf من Download...</string>
     <string name="no_file">لا يوجد ملف .%1$s في Download</string>
     <string name="g_misc">أخرى</string>
@@ -150,7 +160,6 @@
     <string name="guide">طريقة الاستخدام</string>
     <string name="guide_sub">ما يفعله كل جزء</string>
     <string name="dev_off">إيقاف خيارات المطوّرين</string>
-    <string name="dev_off_sub">يُوقَف تصحيح USB وبقية المفاتيح أولاً</string>
     <string name="dev_off_go">إيقاف</string>
     <string-array name="guide">
         <item>في الشاشة الرئيسية: اضغط مطولاً على الخط السفلي. داخل تطبيق: اضغط على الخط، وعندما يضيء اضغط مرة أخرى. في أي مكان: اضغط مطولاً على زر التشغيل.</item>

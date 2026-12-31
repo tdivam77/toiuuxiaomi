@@ -22,7 +22,6 @@
     <string name="done">Selesai</string>
     <string name="failed">Gagal: %1$s</string>
     <string name="remove">Hapus</string>
-    <string name="restore">Pulihkan</string>
     <string name="confirm">Hapus %1$s untuk pengguna ini? Anda bisa memulihkannya di sini nanti.</string>
     <string name="cancel">Batal</string>
     <string name="installed">Terpasang</string>
@@ -38,7 +37,18 @@
     <string name="merge">Terapkan bahasa bersama tema</string>
     <string name="stock">Tema default</string>
     <string name="push_apps">Aplikasi dengan notifikasi instan</string>
-    <string name="status_setup">Belum disiapkan. Jalankan setup.ps1 di PC satu kali.</string>
+    <string name="setup_go">Lanjutkan</string>
+    <string name="setup_bg">Langkah 1 dari 3: izinkan aplikasi berjalan di latar belakang.</string>
+    <string name="setup_dev">Langkah 2 dari 3: ketuk “OS version” 7 kali untuk mengaktifkan Opsi pengembang, lalu kembali ke sini.</string>
+    <string name="setup_draw">Izinkan notifikasi: masukkan 6 angka di notifikasi aplikasi ini selagi kode ditampilkan.</string>
+    <string name="setup_pair">Langkah 3 dari 3: izinkan berbagi layar agar aplikasi dapat membaca kode penyambungan (tidak disimpan atau dikirim). Lalu aktifkan “USB debugging (Security settings)” dan “Wireless debugging”, buka “Wireless debugging” dan ketuk “Pair device with pairing code”. Sisanya dikerjakan aplikasi.</string>
+    <string name="setup_watch">Menunggu kode penyambungan</string>
+    <string name="setup_manual">Masukkan kode sendiri</string>
+    <string name="setup_type">Wireless debugging → Pair device with pairing code. Masukkan 6 angka di sini:</string>
+    <string name="setup_pairing">Menyiapkan, sekitar 20 detik...</string>
+    <string name="setup_wrong">Kode salah. Buka lagi kode penyambungan dan masukkan angka yang baru.</string>
+    <string name="setup_none">Kode penyambungan tidak ditemukan. Biarkan “Pair device with pairing code” terbuka saat memasukkan angka.</string>
+    <string name="setup_secure">Aktifkan “USB debugging (Security settings)” di Opsi pengembang, lalu sambungkan lagi.</string>
     <string name="ready_sub">Semua di bawah ini dapat diubah</string>
     <string name="off_title">Tidak tersambung</string>
     <string name="setup_title">Belum disiapkan</string>
@@ -114,7 +124,7 @@
     <string name="font">Font</string>
     <string name="font_sub">Mengubah font seluruh ponsel</string>
     <string name="font_stock">Default</string>
-    <string name="font_sample">%1$s  Contoh 123</string>
+    <string name="font_sample">Selamat pagi, 08:45</string>
     <string name="font_file">Pilih file .ttf di Download...</string>
     <string name="no_file">Tidak ada file .%1$s di Download</string>
     <string name="g_misc">Lainnya</string>
@@ -150,7 +160,6 @@
     <string name="guide">Cara pakai</string>
     <string name="guide_sub">Fungsi setiap bagian</string>
     <string name="dev_off">Matikan Opsi developer</string>
-    <string name="dev_off_sub">Debugging USB dan tombol lain dimatikan dulu</string>
     <string name="dev_off_go">Matikan</string>
     <string-array name="guide">
         <item>Layar utama: tahan garis di bawah. Di dalam aplikasi: ketuk garis, lalu ketuk lagi saat menyala. Di mana saja: tahan tombol daya.</item>

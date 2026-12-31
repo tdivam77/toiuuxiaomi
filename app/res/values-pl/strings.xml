@@ -22,7 +22,6 @@
     <string name="done">Gotowe</string>
     <string name="failed">Niepowodzenie: %1$s</string>
     <string name="remove">Usuń</string>
-    <string name="restore">Przywróć</string>
     <string name="confirm">Usunąć %1$s dla tego użytkownika? Później można ją tu przywrócić.</string>
     <string name="cancel">Anuluj</string>
     <string name="installed">Zainstalowane</string>
@@ -38,7 +37,18 @@
     <string name="merge">Zastosuj język z motywem</string>
     <string name="stock">Motyw domyślny</string>
     <string name="push_apps">Aplikacje powiadamiane od razu</string>
-    <string name="status_setup">Jeszcze nie skonfigurowano. Uruchom raz setup.ps1 na komputerze.</string>
+    <string name="setup_go">Dalej</string>
+    <string name="setup_bg">Krok 1 z 3: zezwól aplikacji na działanie w tle.</string>
+    <string name="setup_dev">Krok 2 z 3: stuknij „OS version” 7 razy, aby włączyć Opcje programisty, i wróć tutaj.</string>
+    <string name="setup_draw">Zezwól na powiadomienia: wpisz 6 cyfr w powiadomieniu tej aplikacji, gdy kod jest widoczny.</string>
+    <string name="setup_pair">Krok 3 z 3: zezwól na udostępnianie ekranu, aby aplikacja odczytała kod parowania (nic nie jest zapisywane ani wysyłane). Potem włącz „USB debugging (Security settings)” i „Wireless debugging”, otwórz „Wireless debugging” i stuknij „Pair device with pairing code”. Resztę zrobi aplikacja.</string>
+    <string name="setup_watch">Oczekiwanie na kod parowania</string>
+    <string name="setup_manual">Wpisz kod samodzielnie</string>
+    <string name="setup_type">Wireless debugging → Pair device with pairing code. Wpisz tutaj 6 cyfr:</string>
+    <string name="setup_pairing">Konfigurowanie, około 20 sekund...</string>
+    <string name="setup_wrong">Zły kod. Otwórz kod parowania ponownie i wpisz nowe cyfry.</string>
+    <string name="setup_none">Nie znaleziono kodu. Nie zamykaj „Pair device with pairing code” podczas wpisywania.</string>
+    <string name="setup_secure">Włącz „USB debugging (Security settings)” w Opcjach programisty i sparuj ponownie.</string>
     <string name="ready_sub">Wszystko poniżej można zmienić</string>
     <string name="off_title">Brak połączenia</string>
     <string name="setup_title">Nie skonfigurowano</string>
@@ -114,7 +124,7 @@
     <string name="font">Czcionka</string>
     <string name="font_sub">Zmienia czcionkę w całym telefonie</string>
     <string name="font_stock">Domyślna</string>
-    <string name="font_sample">%1$s  Przykład 123</string>
+    <string name="font_sample">Dzień dobry, 08:45</string>
     <string name="font_file">Wybierz plik .ttf z folderu Download...</string>
     <string name="no_file">W folderze Download nie ma pliku .%1$s</string>
     <string name="g_misc">Inne</string>
@@ -150,7 +160,6 @@
     <string name="guide">Jak używać</string>
     <string name="guide_sub">Do czego służy każda część</string>
     <string name="dev_off">Wyłącz Opcje programisty</string>
-    <string name="dev_off_sub">Najpierw debugowanie USB i pozostałe przełączniki</string>
     <string name="dev_off_go">Wyłącz</string>
     <string-array name="guide">
         <item>Ekran główny: przytrzymaj linię na dole. W aplikacji: dotknij linii, a gdy się zaświeci, dotknij ponownie. Wszędzie: przytrzymaj przycisk zasilania.</item>

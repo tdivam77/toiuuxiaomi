@@ -22,7 +22,6 @@
     <string name="done">Terminé</string>
     <string name="failed">Échec : %1$s</string>
     <string name="remove">Supprimer</string>
-    <string name="restore">Restaurer</string>
     <string name="confirm">Supprimer %1$s pour cet utilisateur ? Vous pourrez la restaurer ici plus tard.</string>
     <string name="cancel">Annuler</string>
     <string name="installed">Installée</string>
@@ -38,7 +37,18 @@
     <string name="merge">Appliquer la langue avec un thème</string>
     <string name="stock">Thème par défaut</string>
     <string name="push_apps">Applis notifiées sans délai</string>
-    <string name="status_setup">Pas encore configuré. Lancez setup.ps1 une fois sur un PC.</string>
+    <string name="setup_go">Continuer</string>
+    <string name="setup_bg">Étape 1 sur 3 : autorisez l’appli à fonctionner en arrière-plan.</string>
+    <string name="setup_dev">Étape 2 sur 3 : touchez 7 fois « OS version » pour activer les options pour les développeurs, puis revenez ici.</string>
+    <string name="setup_draw">Autorisez les notifications : saisissez les 6 chiffres dans la notification de cette appli pendant que le code est affiché.</string>
+    <string name="setup_pair">Étape 3 sur 3 : autorisez le partage d’écran pour que l’appli lise le code (rien n’est enregistré ni envoyé). Activez ensuite « USB debugging (Security settings) » et « Wireless debugging », ouvrez « Wireless debugging » et touchez « Pair device with pairing code ». L’appli fait le reste.</string>
+    <string name="setup_watch">En attente du code d’association</string>
+    <string name="setup_manual">Saisir le code soi-même</string>
+    <string name="setup_type">Wireless debugging → Pair device with pairing code. Saisissez les 6 chiffres ici :</string>
+    <string name="setup_pairing">Configuration, environ 20 secondes...</string>
+    <string name="setup_wrong">Code incorrect. Rouvrez le code d’association et saisissez les nouveaux chiffres.</string>
+    <string name="setup_none">Aucun code trouvé. Laissez « Pair device with pairing code » ouvert pendant la saisie.</string>
+    <string name="setup_secure">Activez « USB debugging (Security settings) » dans les options pour les développeurs, puis recommencez l’association.</string>
     <string name="ready_sub">Tout ce qui suit est modifiable</string>
     <string name="off_title">Non connecté</string>
     <string name="setup_title">Non configuré</string>
@@ -114,7 +124,7 @@
     <string name="font">Police</string>
     <string name="font_sub">Change la police de tout le téléphone</string>
     <string name="font_stock">Par défaut</string>
-    <string name="font_sample">%1$s  Exemple 123</string>
+    <string name="font_sample">Bonjour, 08:45</string>
     <string name="font_file">Choisir un fichier .ttf dans Download...</string>
     <string name="no_file">Aucun fichier .%1$s dans Download</string>
     <string name="g_misc">Divers</string>
@@ -150,7 +160,6 @@
     <string name="guide">Mode d’emploi</string>
     <string name="guide_sub">À quoi sert chaque partie</string>
     <string name="dev_off">Désactiver les options pour les développeurs</string>
-    <string name="dev_off_sub">D’abord le débogage USB et les autres réglages</string>
     <string name="dev_off_go">Désactiver</string>
     <string-array name="guide">
         <item>Écran d’accueil : maintenez la ligne du bas. Dans une appli : touchez la ligne et, quand elle s’allume, touchez-la encore. Partout : maintenez le bouton Marche/Arrêt.</item>

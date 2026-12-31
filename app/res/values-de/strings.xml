@@ -22,7 +22,6 @@
     <string name="done">Fertig</string>
     <string name="failed">Fehlgeschlagen: %1$s</string>
     <string name="remove">Entfernen</string>
-    <string name="restore">Wiederherstellen</string>
     <string name="confirm">%1$s für diesen Nutzer entfernen? Sie können die App später hier wiederherstellen.</string>
     <string name="cancel">Abbrechen</string>
     <string name="installed">Installiert</string>
@@ -38,7 +37,18 @@
     <string name="merge">Sprache mit einem Design anwenden</string>
     <string name="stock">Standarddesign</string>
     <string name="push_apps">Sofort benachrichtigende Apps</string>
-    <string name="status_setup">Noch nicht eingerichtet. Führen Sie einmal setup.ps1 auf einem PC aus.</string>
+    <string name="setup_go">Weiter</string>
+    <string name="setup_bg">Schritt 1 von 3: Erlauben Sie der App, im Hintergrund zu laufen.</string>
+    <string name="setup_dev">Schritt 2 von 3: Tippen Sie 7-mal auf „OS version“, um die Entwickleroptionen einzuschalten, und kommen Sie hierher zurück.</string>
+    <string name="setup_draw">Erlauben Sie Benachrichtigungen: Geben Sie die 6 Ziffern in die Benachrichtigung dieser App ein, solange der Code angezeigt wird.</string>
+    <string name="setup_pair">Schritt 3 von 3: Erlauben Sie die Bildschirmfreigabe, damit die App den Kopplungscode lesen kann (nichts wird gespeichert oder gesendet). Schalten Sie dann „USB debugging (Security settings)“ und „Wireless debugging“ ein, öffnen Sie „Wireless debugging“ und tippen Sie auf „Pair device with pairing code“. Den Rest erledigt die App.</string>
+    <string name="setup_watch">Warten auf den Kopplungscode</string>
+    <string name="setup_manual">Code selbst eingeben</string>
+    <string name="setup_type">Wireless debugging → Pair device with pairing code. Hier die 6 Ziffern eingeben:</string>
+    <string name="setup_pairing">Wird eingerichtet, etwa 20 Sekunden...</string>
+    <string name="setup_wrong">Falscher Code. Öffnen Sie den Kopplungscode erneut und geben Sie die neuen Ziffern ein.</string>
+    <string name="setup_none">Kein Kopplungscode gefunden. Lassen Sie „Pair device with pairing code“ während der Eingabe geöffnet.</string>
+    <string name="setup_secure">Schalten Sie „USB debugging (Security settings)“ in den Entwickleroptionen ein und koppeln Sie erneut.</string>
     <string name="ready_sub">Alles unten kann geändert werden</string>
     <string name="off_title">Nicht verbunden</string>
     <string name="setup_title">Nicht eingerichtet</string>
@@ -114,7 +124,7 @@
     <string name="font">Schriftart</string>
     <string name="font_sub">Ändert die Schrift des ganzen Handys</string>
     <string name="font_stock">Standard</string>
-    <string name="font_sample">%1$s  Beispiel 123</string>
+    <string name="font_sample">Guten Morgen, 08:45</string>
     <string name="font_file">Eine .ttf-Datei in Download wählen...</string>
     <string name="no_file">Keine .%1$s-Datei in Download vorhanden</string>
     <string name="g_misc">Sonstiges</string>
@@ -150,7 +160,6 @@
     <string name="guide">Anleitung</string>
     <string name="guide_sub">Was die einzelnen Teile tun</string>
     <string name="dev_off">Entwickleroptionen ausschalten</string>
-    <string name="dev_off_sub">Zuerst USB-Debugging und die übrigen Schalter</string>
     <string name="dev_off_go">Ausschalten</string>
     <string-array name="guide">
         <item>Startbildschirm: die Linie unten gedrückt halten. In einer App: auf die Linie tippen und, sobald sie leuchtet, noch einmal tippen. Überall: Ein/Aus-Taste gedrückt halten.</item>

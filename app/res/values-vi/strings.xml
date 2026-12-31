@@ -7,7 +7,6 @@
     <string name="power">Giữ phím nguồn</string>
     <string name="keep">Thông báo</string>
     <string name="fcm">Giữ thông báo đẩy</string>
-    <string name="vi">Giữ gói ngôn ngữ</string>
     <string name="locale">Giữ hệ thống tiếng Việt</string>
     <string name="vi_channel">Gói tiếng Việt</string>
     <string name="vi_gone">App Chủ đề đã gỡ gói tiếng Việt</string>
@@ -23,7 +22,6 @@
     <string name="done">Xong</string>
     <string name="failed">Lỗi: %1$s</string>
     <string name="remove">Gỡ</string>
-    <string name="restore">Khôi phục</string>
     <string name="confirm">Gỡ %1$s cho người dùng này? Bạn có thể khôi phục lại tại đây.</string>
     <string name="cancel">Hủy</string>
     <string name="installed">Đang cài</string>
@@ -40,7 +38,18 @@
     <string name="merge">Áp dụng ngôn ngữ kèm theme</string>
     <string name="stock">Theme mặc định</string>
     <string name="push_apps">App nhận thông báo ngay</string>
-    <string name="status_setup">Chưa thiết lập. Hãy chạy setup.ps1 trên máy tính một lần.</string>
+    <string name="setup_go">Tiếp tục</string>
+    <string name="setup_bg">Bước 1/3: cho phép app chạy ngầm.</string>
+    <string name="setup_dev">Bước 2/3: chạm 7 lần vào “OS version” (Phiên bản hệ điều hành) để bật Tùy chọn nhà phát triển, rồi quay lại đây.</string>
+    <string name="setup_draw">Cho phép thông báo: bạn kéo thanh thông báo xuống và nhập 6 số vào thông báo của app trong lúc mã đang hiện.</string>
+    <string name="setup_pair">Bước 3/3: đồng ý chia sẻ màn hình để app tự đọc mã ghép nối (không lưu, không gửi đi đâu). Sau đó bật “USB debugging (Security settings)” và “Wireless debugging” (Gỡ lỗi qua Wi-Fi), chạm vào “Wireless debugging”, chọn “Pair device with pairing code”. App tự làm phần còn lại.</string>
+    <string name="setup_watch">Đang chờ mã ghép nối</string>
+    <string name="setup_manual">Tự nhập mã</string>
+    <string name="setup_type">Wireless debugging → Pair device with pairing code. Bấm 6 số vào đây:</string>
+    <string name="setup_pairing">Đang thiết lập, khoảng 20 giây...</string>
+    <string name="setup_wrong">Sai mã. Hãy mở lại mã ghép nối và bấm 6 số mới.</string>
+    <string name="setup_none">Không thấy mã ghép nối. Hãy để nguyên khung “Pair device with pairing code” trong lúc bấm số.</string>
+    <string name="setup_secure">Hãy bật “USB debugging (Security settings)” trong Tùy chọn nhà phát triển, rồi ghép nối lại.</string>
     <string name="ready_sub">Có thể chỉnh mọi mục bên dưới</string>
     <string name="off_title">Chưa kết nối được</string>
     <string name="setup_title">Chưa thiết lập</string>
@@ -119,7 +128,7 @@
     <string name="font">Font chữ</string>
     <string name="font_sub">Đổi font cho cả máy, đủ dấu tiếng Việt</string>
     <string name="font_stock">Mặc định</string>
-    <string name="font_sample">%1$s  Chữ đẹp 123</string>
+    <string name="font_sample">Hôm nay trời đẹp, 08:45</string>
     <string name="font_file">Chọn file .ttf trong Download...</string>
     <string name="no_file">Không có file .%1$s nào trong Download</string>
     <string name="g_misc">Linh tinh</string>
@@ -155,7 +164,6 @@
     <string name="guide">Hướng dẫn sử dụng</string>
     <string name="guide_sub">Cách dùng từng chức năng</string>
     <string name="dev_off">Tắt Tùy chọn nhà phát triển</string>
-    <string name="dev_off_sub">Tắt gỡ lỗi USB và các nút con trước</string>
     <string name="dev_off_go">Tắt</string>
     <string-array name="guide">
         <item>Ở màn hình chính: giữ thanh dưới cùng. Trong app: chạm vào thanh, khi thanh sáng lên thì chạm lần nữa. Ở mọi nơi: giữ phím nguồn.</item>

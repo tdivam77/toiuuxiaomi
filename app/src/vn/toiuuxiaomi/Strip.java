@@ -51,6 +51,15 @@ public final class Strip extends Service {
     /** Every theme change ends in a configuration change; look when the files have settled. */
     private final Runnable pack = () -> new Thread(() -> Link.putBack(getApplicationContext())).start();
 
+    private final android.content.BroadcastReceiver dark = new android.content.BroadcastReceiver() {
+        @Override public void onReceive(Context c, Intent i) { if (Link.gone(c)) pack.run(); }
+    };
+
+    /** The pack can only go back over Wi-Fi, and a weak one is often away just when HyperOS checks. */
+    private final android.net.ConnectivityManager.NetworkCallback wifi = new android.net.ConnectivityManager.NetworkCallback() {
+        @Override public void onAvailable(android.net.Network n) { if (Link.gone(Strip.this)) main.postDelayed(pack, 2000); }
+    };
+
     static void sync(Context c) {
         Intent i = new Intent(c, Strip.class);
         if (Link.on(c, "nav") || Link.on(c, "power") || Link.on(c, "fcm")) c.startForegroundService(i);
@@ -65,6 +74,9 @@ public final class Strip extends Service {
         android.content.IntentFilter f = new android.content.IntentFilter(Intent.ACTION_PACKAGE_REPLACED);
         f.addDataScheme("package");
         registerReceiver(updated, f);
+        registerReceiver(dark, new android.content.IntentFilter(Intent.ACTION_SCREEN_OFF));
+        getSystemService(android.net.ConnectivityManager.class).registerNetworkCallback(new android.net.NetworkRequest.Builder()
+                .addTransportType(android.net.NetworkCapabilities.TRANSPORT_WIFI).build(), wifi);
         getSystemService(android.content.pm.LauncherApps.class).registerCallback(added);
         for (String k : new String[]{"assistant", "voice_interaction_service"})
             getContentResolver().registerContentObserver(Settings.Secure.getUriFor(k), false, changed);
@@ -143,6 +155,8 @@ public final class Strip extends Service {
         view = null;
         if (push != null) push.stop();
         unregisterReceiver(updated);
+        unregisterReceiver(dark);
+        getSystemService(android.net.ConnectivityManager.class).unregisterNetworkCallback(wifi);
         getSystemService(android.content.pm.LauncherApps.class).unregisterCallback(added);
         getContentResolver().unregisterContentObserver(changed);
         main.removeCallbacks(assist);

@@ -20,6 +20,9 @@ final class Theme {
     private static final File KEEP = new File(Daemon.DIR, "staged"), PACK = new File(Daemon.DIR, "language.mtz");
     private static final String[] PROBES = {"com.android.settings", "com.android.systemui", "com.miui.securitycenter"};
 
+    /** False while the app works by itself: a question of the Themes app must not wait on the user's screen. */
+    static volatile boolean ask = true;
+
     private Theme() { }
 
     /** The pack recorded its module sizes when it was last applied; compare against those. */
@@ -41,6 +44,30 @@ final class Theme {
     }
 
     /** A language pack is a theme file that carries text only. */
+    static final String NO_PACK = "choose a language pack first";
+
+    /** A private build (build.ps1 -Own) carries its owner's language pack. */
+    static boolean bundled(String apk) {
+        try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(apk)) { return z.getEntry("assets/own-pack.mtz") != null; } catch (java.io.IOException e) { return false; }
+    }
+
+    /** Puts what a private build carries where chosen files go, once for each new file, so that a later choice of the user stays. */
+    static void unpack() {
+        try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(System.getenv("CLASSPATH"))) {
+            for (java.util.zip.ZipEntry e : java.util.Collections.list(z.entries())) {
+                String n = e.getName();
+                if (!n.startsWith("assets/own-")) continue;
+                File f = n.endsWith(".mtz") ? PACK : new File(OWN_FONTS, n.substring(11));
+                String sum = Long.toHexString(e.getCrc());
+                if (f.isFile() && sum.equals(Daemon.conf.getProperty(n))) continue;
+                if (f != PACK) remember(new File(f.getName()), z.getInputStream(e).readAllBytes());
+                else try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) { o.write(z.getInputStream(e).readAllBytes()); }
+                Daemon.conf.setProperty(n, sum);
+                Daemon.saveConf();
+            }
+        } catch (Exception e) { Daemon.log("unpack " + e); }
+    }
+
     static String setPack(String path) {
         try {
             byte[] b = Merge.read(new File(path));
@@ -87,7 +114,7 @@ final class Theme {
         Daemon.saveConf();
         restoreStaged(id);
         Daemon.run("am", "force-stop", "com.android.thememanager");
-        String s = apply(id, true, keepWallpaper);
+        String s = apply(id, ask, keepWallpaper);
         // The Themes app reports success even when it has left out the parts that carry most of the text.
         for (String p : PROBES) if (s.equals("ok") && m.containsKey(p) && !new File(LIVE, p).exists()) s = "partial";
         if (s.equals("ok") && TYPE.isFile() && FONT_LIVE.length() != TYPE.length()) Daemon.log("font again " + applyFont(Merge.read(TYPE)));
@@ -121,6 +148,7 @@ final class Theme {
                 d.put(b).flip();
                 new android.graphics.fonts.Font.Builder(d).build();
                 try (java.io.FileOutputStream o = new java.io.FileOutputStream(TYPE)) { o.write(b); }
+                if (!what.startsWith("asset:")) remember(new File(what), b);
                 return applyFont(b);
             }
             TYPE.delete();
@@ -135,6 +163,19 @@ final class Theme {
         } catch (Throwable e) {
             return "error " + e;
         }
+    }
+
+    /** Font files of the user's, on this phone only. The app reads them to show each one as a row. */
+    static final File OWN_FONTS = new File(Daemon.DIR, "fonts");
+
+    private static void remember(File from, byte[] b) throws java.io.IOException {
+        File to = new File(OWN_FONTS, from.getName());
+        if (to.equals(from)) return;
+        OWN_FONTS.mkdirs();
+        try (java.io.FileOutputStream o = new java.io.FileOutputStream(to)) { o.write(b); }
+        OWN_FONTS.setReadable(true, false);
+        OWN_FONTS.setExecutable(true, false);
+        to.setReadable(true, false);
     }
 
     /** HyperOS ignores the font inside a theme, but takes it as an entry of its own. */
@@ -164,11 +205,38 @@ final class Theme {
         if (!id.matches("[0-9a-f-]{1,36}")) return "no font entry";
         if (there.getAsBoolean()) return "ok";
         Daemon.run("am", "force-stop", "com.android.thememanager");
-        open("0", id, "fonts");
-        for (int i = 0; i < 40 && !there.getAsBoolean(); i++) SystemClock.sleep(250);
-        SystemClock.sleep(800);
-        Daemon.run("am", "start", "-n", "vn.toiuuxiaomi/.MainActivity");
+        VirtualDisplay vd = null;
+        ImageReader reader = null;
+        try {
+            // By itself the app works while the phone is locked, where a page on the phone's own screen would never start.
+            if (!ask) {
+                android.util.DisplayMetrics m = new android.util.DisplayMetrics();
+                DisplayManager dm = shellContext().getSystemService(DisplayManager.class);
+                dm.getDisplay(0).getRealMetrics(m);
+                reader = ImageReader.newInstance(m.widthPixels, m.heightPixels, PixelFormat.RGBA_8888, 2);
+                vd = screen(dm, m, reader);
+                if (vd == null) return "no-display";
+            }
+            open(vd == null ? "0" : String.valueOf(vd.getDisplay().getDisplayId()), id, "fonts");
+            for (int i = 0; i < 40 && !there.getAsBoolean(); i++) SystemClock.sleep(250);
+            SystemClock.sleep(800);
+        } catch (Exception e) {
+            return "error " + e;
+        } finally {
+            if (vd != null) vd.release();
+            if (reader != null) reader.close();
+        }
+        if (ask) Daemon.run("am", "start", "-n", "vn.toiuuxiaomi/.MainActivity");
         return there.getAsBoolean() ? "ok" : "font";
+    }
+
+    /**
+     * PUBLIC | OWN_CONTENT_ONLY | DESTROY_CONTENT_ON_REMOVAL. By itself the app works while the phone is locked, and the lock
+     * screen would cover this page too: TRUSTED | OWN_DISPLAY_GROUP | ALWAYS_UNLOCKED. The phone's own screen stays locked.
+     */
+    private static VirtualDisplay screen(DisplayManager dm, android.util.DisplayMetrics m, ImageReader reader) {
+        return dm.createVirtualDisplay("toiuuxiaomi", m.widthPixels, m.heightPixels, m.densityDpi,
+                reader.getSurface(), 1 | 8 | 256 | (ask ? 0 : 1024 | 2048 | 4096));
     }
 
     /** Applies the last language pack once more, with numbers that fit the apps as they are now. */
@@ -209,7 +277,7 @@ final class Theme {
     /** Merges the language pack into the chosen theme file (or uses it alone when path is empty). */
     static synchronized String mergeAndApply(String path) {
         try {
-            if (!PACK.isFile()) return "choose a language pack first";
+            if (!PACK.isFile()) return NO_PACK;
             Map<String, byte[]> m = Merge.unzip(Merge.read(PACK));
             if (!path.isEmpty()) {
                 Map<String, byte[]> theme = Merge.unzip(Merge.read(new File(path)));
@@ -221,6 +289,14 @@ final class Theme {
         } catch (Throwable e) {
             return "error " + e;
         }
+    }
+
+    /** Font and theme of the system again, and nothing of this app left in the Themes app. Needs the app, which keeps the wallpaper. */
+    static String clean() {
+        ask = false;
+        String f = font(""), t = apply(defaultId());
+        if (KEEP.isDirectory()) Daemon.sh("cd " + KEEP + " && find . -type f | while read f; do rm -f " + STORE + "/$f; done");
+        return "font " + f + ", theme " + t;
     }
 
     static String defaultId() { return Daemon.conf.getProperty("defaultThemeId", "0"); }
@@ -246,9 +322,7 @@ final class Theme {
             android.util.DisplayMetrics m = new android.util.DisplayMetrics();
             dm.getDisplay(0).getRealMetrics(m);
             reader = ImageReader.newInstance(m.widthPixels, m.heightPixels, PixelFormat.RGBA_8888, 2);
-            // PUBLIC | OWN_CONTENT_ONLY | DESTROY_CONTENT_ON_REMOVAL
-            vd = dm.createVirtualDisplay("toiuuxiaomi", m.widthPixels, m.heightPixels, m.densityDpi,
-                    reader.getSurface(), 1 | 8 | 256);
+            vd = screen(dm, m, reader);
             if (vd == null) return "no-display";
             android.app.WallpaperManager wm = c.getSystemService(android.app.WallpaperManager.class);
             int wid = wm.getWallpaperId(1);
@@ -316,7 +390,8 @@ final class Theme {
                 "-a", "android.intent.action.VIEW", "-c", "android.intent.category.DEFAULT",
                 "-d", "ViewLocalResource://view.local.resource#" + id,
                 "-n", "com.android.thememanager/.module.detail.view.ThemeDetailActivity",
-                "-f", "0x18008000", "--es", "REQUEST_RESOURCE_CODE", kind,
+                // NEW_TASK | MULTIPLE_TASK | CLEAR_TASK | EXCLUDE_FROM_RECENTS
+                "-f", "0x18808000", "--es", "REQUEST_RESOURCE_CODE", kind,
                 "--ei", "REQUEST_SOURCE_TYPE", "1", "--ez", "REQUEST_APPLY_EVENT", "true");
     }
 
