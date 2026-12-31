@@ -10,7 +10,7 @@
     <string name="locale">Manter o sistema em vietnamita</string>
     <string name="vi_channel">Pacote de idioma</string>
     <string name="vi_gone">O app Temas removeu o pacote de idioma</string>
-    <string name="vi_again">Toque para aplicar de novo (cerca de 30 segundos, requer Wi-Fi)</string>
+    <string name="vi_again">Toque para aplicar de novo (cerca de 30 segundos)</string>
     <string name="apply">Aplicar pacote de idioma agora</string>
     <string name="optimize">Otimizar</string>
     <string name="trim">Limpar cache dos apps</string>

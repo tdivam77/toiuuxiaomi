@@ -26,9 +26,11 @@ public final class KeepJob extends JobService {
     static synchronized void repair(Context c, boolean refreshKey) {
         // adbd forgets keys that stay unused for a week.
         boolean stale = refreshKey && System.currentTimeMillis() - Link.prefs(c).getLong("used", 0) > 3 * 86_400_000L;
-        if (!Link.drifted(c) && !stale) return;
+        // After a restart nobody waits in the shell for the time without Wi-Fi.
+        boolean alone = refreshKey && android.provider.Settings.Global.getInt(c.getContentResolver(), "adb_enabled", 0) == 1 && !Link.hears(c), drifted = Link.drifted(c);
+        if (!drifted && !stale && !alone) return;
         if (stale) Link.ensure(c, true);
-        Link.repair(c);
+        if (drifted || stale) Link.repair(c); else Link.ensure(c);
         Link.ask(c, "stop", 3000);
         Link.release(c);
     }

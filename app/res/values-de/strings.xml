@@ -10,7 +10,7 @@
     <string name="locale">System auf Vietnamesisch halten</string>
     <string name="vi_channel">Sprachpaket</string>
     <string name="vi_gone">Die Themes-App hat das Sprachpaket entfernt</string>
-    <string name="vi_again">Tippen, um es erneut anzuwenden (ca. 30 Sekunden, Wi-Fi nötig)</string>
+    <string name="vi_again">Tippen, um es erneut anzuwenden (ca. 30 Sekunden)</string>
     <string name="apply">Sprachpaket jetzt anwenden</string>
     <string name="optimize">Optimieren</string>
     <string name="trim">App-Caches leeren</string>

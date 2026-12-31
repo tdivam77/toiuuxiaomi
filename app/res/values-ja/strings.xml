@@ -10,7 +10,7 @@
     <string name="locale">システムをベトナム語に維持</string>
     <string name="vi_channel">言語パック</string>
     <string name="vi_gone">テーマアプリが言語パックを削除しました</string>
-    <string name="vi_again">タップして再適用（約30秒、Wi-Fi が必要）</string>
+    <string name="vi_again">タップして再適用（約30秒）</string>
     <string name="apply">言語パックを今すぐ適用</string>
     <string name="optimize">最適化</string>
     <string name="trim">アプリのキャッシュを消去</string>

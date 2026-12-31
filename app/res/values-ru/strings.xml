@@ -10,7 +10,7 @@
     <string name="locale">Сохранять вьетнамский язык системы</string>
     <string name="vi_channel">Языковой пакет</string>
     <string name="vi_gone">Приложение Темы удалило языковой пакет</string>
-    <string name="vi_again">Нажмите, чтобы применить снова (около 30 секунд, нужен Wi-Fi)</string>
+    <string name="vi_again">Нажмите, чтобы применить снова (около 30 секунд)</string>
     <string name="apply">Применить языковой пакет</string>
     <string name="optimize">Оптимизация</string>
     <string name="trim">Очистить кэш приложений</string>

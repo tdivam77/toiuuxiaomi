@@ -10,7 +10,7 @@
     <string name="locale">保持系統為越南文</string>
     <string name="vi_channel">語言套件</string>
     <string name="vi_gone">主題應用程式已移除語言套件</string>
-    <string name="vi_again">輕觸即可重新套用（約 30 秒，需要 Wi-Fi）</string>
+    <string name="vi_again">輕觸即可重新套用（約 30 秒）</string>
     <string name="apply">立即套用語言套件</string>
     <string name="optimize">最佳化</string>
     <string name="trim">清除應用程式快取</string>

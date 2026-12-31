@@ -1,5 +1,6 @@
 toolchain/
 backup/
+tich-hop/
 out/
 signing.*
 *.apk

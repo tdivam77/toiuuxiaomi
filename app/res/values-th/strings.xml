@@ -10,7 +10,7 @@
     <string name="locale">คงภาษาเวียดนามของระบบ</string>
     <string name="vi_channel">แพ็กภาษา</string>
     <string name="vi_gone">แอปธีมได้ลบแพ็กภาษาออกแล้ว</string>
-    <string name="vi_again">แตะเพื่อใช้อีกครั้ง (ประมาณ 30 วินาที ต้องใช้ Wi-Fi)</string>
+    <string name="vi_again">แตะเพื่อใช้อีกครั้ง (ประมาณ 30 วินาที)</string>
     <string name="apply">ใช้แพ็กภาษาตอนนี้</string>
     <string name="optimize">ปรับประสิทธิภาพ</string>
     <string name="trim">ล้างแคชแอป</string>

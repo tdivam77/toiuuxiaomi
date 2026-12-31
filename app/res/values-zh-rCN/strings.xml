@@ -10,7 +10,7 @@
     <string name="locale">保持系统为越南语</string>
     <string name="vi_channel">语言包</string>
     <string name="vi_gone">主题壁纸应用已移除语言包</string>
-    <string name="vi_again">点按重新应用（约 30 秒，需要 Wi-Fi）</string>
+    <string name="vi_again">点按重新应用（约 30 秒）</string>
     <string name="apply">立即应用语言包</string>
     <string name="optimize">优化</string>
     <string name="trim">清除应用缓存</string>

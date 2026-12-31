@@ -10,7 +10,7 @@
     <string name="locale">시스템 베트남어 유지</string>
     <string name="vi_channel">언어 팩</string>
     <string name="vi_gone">테마 앱이 언어 팩을 삭제했습니다</string>
-    <string name="vi_again">눌러서 다시 적용(약 30초, Wi-Fi 필요)</string>
+    <string name="vi_again">눌러서 다시 적용(약 30초)</string>
     <string name="apply">지금 언어 팩 적용</string>
     <string name="optimize">최적화</string>
     <string name="trim">앱 캐시 삭제</string>

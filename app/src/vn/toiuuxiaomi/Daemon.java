@@ -48,6 +48,7 @@ public final class Daemon {
             new SecureRandom().nextBytes(r);
             StringBuilder t = new StringBuilder();
             for (byte b : r) t.append(String.format("%02x", b));
+            standBy();
             ServerSocket server = new ServerSocket(0, 8, InetAddress.getByName("127.0.0.1"));
             // The provider accepts this only from the shell uid, so other apps never see the token.
             // Right after an update the provider can be missing for a moment.
@@ -69,6 +70,18 @@ public final class Daemon {
             log("fatal " + e);
             System.exit(1);
         }
+    }
+
+    /** Leaves a small script waiting that can start this helper again without Wi-Fi, for as long as USB debugging stays on. */
+    private static void standBy() {
+        String apk = System.getenv("CLASSPATH");
+        File f = new File(DIR, "wait.sh");
+        try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(apk); FileOutputStream o = new FileOutputStream(f)) {
+            o.write(new String(z.getInputStream(z.getEntry("assets/wait.sh")).readAllBytes(), StandardCharsets.UTF_8).replace("\r", "").getBytes(StandardCharsets.UTF_8));
+        } catch (Exception e) { log("wait " + e); return; }
+        try {
+            new ProcessBuilder("sh", "-c", "setsid nohup sh " + f + " " + apk + " /sdcard/Android/data/vn.toiuuxiaomi/files " + DIR + " >/dev/null 2>&1 </dev/null &").start().waitFor();
+        } catch (Exception e) { log("wait " + e); }
     }
 
     /** One-off use from a PC: app_process ... vn.toiuuxiaomi.Daemon reset | pack FILE | merge [FILE] */

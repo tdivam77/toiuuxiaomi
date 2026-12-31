@@ -13,11 +13,20 @@ public final class Bridge extends ContentProvider {
         if (Binder.getCallingUid() != 2000) throw new SecurityException("shell only");
         Bundle b = new Bundle();
         if ("hello".equals(method) && arg != null) Link.save(getContext(), arg);
-        if ("packed".equals(method)) Link.prefs(getContext()).edit().putString("packed", Link.versions(getContext()))
-                .putLong("packSize", Link.packSize()).commit();
+        if ("packed".equals(method)) {
+            Link.prefs(getContext()).edit().putString("packed", Link.versions(getContext())).putLong("packSize", Link.packSize()).putString("themeId", arg == null ? "" : arg).commit();
+            Link.walls(getContext());
+        }
         if ("wallpaper".equals(method) && arg != null) {
+            int which = arg.charAt(0) - '0';
             try (java.io.InputStream i = new java.io.FileInputStream(arg.substring(2))) {
-                getContext().getSystemService(android.app.WallpaperManager.class).setStream(i, null, true, arg.charAt(0) - '0');
+                byte[] picture = i.readAllBytes();
+                android.app.WallpaperManager wm = getContext().getSystemService(android.app.WallpaperManager.class);
+                wm.setStream(new java.io.ByteArrayInputStream(picture), null, true, which);
+                for (int w = 1; w <= 2; w++) if ((which & w) != 0) {
+                    java.nio.file.Files.write(Link.wall(getContext(), w).toPath(), picture);
+                    Link.prefs(getContext()).edit().putInt("saved" + w, wm.getWallpaperId(w)).commit();
+                }
                 b.putString("result", "ok");
             } catch (Exception e) {
                 b.putString("result", e.toString());

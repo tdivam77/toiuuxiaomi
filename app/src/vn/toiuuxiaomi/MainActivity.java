@@ -269,11 +269,6 @@ public final class MainActivity extends Activity {
                     android.util.Log.i("ToiUuXiaomi", "first repair: " + Link.repair(this));
                     Link.prefs(this).edit().remove("fresh").commit();
                 }
-                // The pack inside a private build goes on by itself, once.
-                if (r.equals("ok") && !Link.prefs(this).getBoolean("ownDone", false) && Theme.bundled(getApplicationInfo().sourceDir)) {
-                    Link.prefs(this).edit().putBoolean("ownDone", true).commit();
-                    if (Link.prefs(this).getString("packed", "").isEmpty()) runOnUiThread(() -> work(getString(R.string.apply), this::again));
-                }
                 // An update can cost the app its autostart and the strip its place on the screen; the helper gives them back.
                 if (r.equals("ok") && Link.ask(this, "guard", 30_000) != null) Strip.sync(this);
             } finally { why = r; tasks.decrementAndGet(); }
@@ -282,6 +277,7 @@ public final class MainActivity extends Activity {
         }).start();
     }
 
+    private static boolean ownTried;
     private volatile boolean stopped;
     /** What connecting ended with; null while it goes on. */
     private volatile String why;
@@ -332,6 +328,15 @@ public final class MainActivity extends Activity {
         if (connected && doing == null && getIntent().getBooleanExtra("again", false) && Link.gone(this)) {
             getIntent().removeExtra("again");
             work(getString(R.string.apply), this::again);
+        }
+        // A pack that came with the app goes on by itself, but it is Vietnamese, so only for people who use the app in that language.
+        if (connected && doing == null && !stopped && !ownTried && conf.contains("ownNew=1") && getResources().getConfiguration().getLocales().get(0).getLanguage().equals("vi")) {
+            ownTried = true;
+            work(getString(R.string.apply), this::again);
+        }
+        if ("no wifi".equals(why) && doing == null && !stopped && getIntent().getBooleanExtra("again", false) && Link.gone(this)) {
+            getIntent().removeExtra("again");
+            work(getString(R.string.apply), () -> { String r = Link.direct(this); return r.equals("no wifi") ? "=" + getString(R.string.status_off) : r; });
         }
         if ("not set up".equals(why) && !stopped && Link.prefs(this).contains("lang")) Setup.first(this);
         if (getIntent().getBooleanExtra("look", false)) {

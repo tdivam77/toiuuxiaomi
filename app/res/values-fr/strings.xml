@@ -10,7 +10,7 @@
     <string name="locale">Garder le système en vietnamien</string>
     <string name="vi_channel">Pack de langue</string>
     <string name="vi_gone">L’application Thèmes a supprimé le pack de langue</string>
-    <string name="vi_again">Appuyez pour le réappliquer (environ 30 secondes, Wi-Fi requis)</string>
+    <string name="vi_again">Appuyez pour le réappliquer (environ 30 secondes)</string>
     <string name="apply">Appliquer le pack de langue</string>
     <string name="optimize">Optimiser</string>
     <string name="trim">Vider le cache des applis</string>

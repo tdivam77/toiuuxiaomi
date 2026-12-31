@@ -10,7 +10,7 @@
     <string name="locale">Keep the system Vietnamese</string>
     <string name="vi_channel">Language pack</string>
     <string name="vi_gone">The Themes app has removed the language pack</string>
-    <string name="vi_again">Tap to apply it again (about 30 seconds, needs Wi-Fi)</string>
+    <string name="vi_again">Tap to apply it again (about 30 seconds)</string>
     <string name="apply">Apply language pack now</string>
     <string name="optimize">Optimize</string>
     <string name="trim">Clear app caches</string>

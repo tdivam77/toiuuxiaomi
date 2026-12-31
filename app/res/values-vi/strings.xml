@@ -10,7 +10,7 @@
     <string name="locale">Giữ hệ thống tiếng Việt</string>
     <string name="vi_channel">Gói tiếng Việt</string>
     <string name="vi_gone">App Chủ đề đã gỡ gói tiếng Việt</string>
-    <string name="vi_again">Bấm để áp dụng lại (khoảng 30 giây, cần Wi-Fi)</string>
+    <string name="vi_again">Bấm để áp dụng lại (khoảng 30 giây)</string>
     <string name="apply">Áp dụng gói ngôn ngữ ngay</string>
     <string name="optimize">Tối ưu</string>
     <string name="trim">Giải phóng bộ nhớ đệm</string>

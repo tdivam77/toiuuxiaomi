@@ -18,7 +18,9 @@ final class Link {
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("link", 0); }
 
     static void save(Context c, String portTokenCode) {
-        prefs(c).edit().putString("d", portTokenCode).putInt("lens", Integer.parseInt(portTokenCode.split(":")[2])).commit();
+        prefs(c).edit().putString("d", portTokenCode).putInt("lens", Integer.parseInt(portTokenCode.split(":")[2])).putBoolean("deaf", false).putString("waits", life(c)).commit();
+        // The script of Daemon.standBy looks for files in here.
+        c.getExternalFilesDir(null);
     }
 
     static boolean on(Context c, String key) { return prefs(c).getBoolean(key, false); }
@@ -152,7 +154,7 @@ final class Link {
 
     /**
      * The user has put on another theme: merges the language into it, once per theme. An empty theme folder is the work of HyperOS,
-     * which checks 30 minutes after a start and every 8 hours from then on: the pack goes back once the screen is off, so that
+     * which checks 30 minutes after a start and every 8 hours from then on: the pack goes back at once and off-screen, so that
      * nobody has to tap or wait. Shares its lock with KeepJob.repair, because either one ends the helper when it has finished.
      */
     static void putBack(Context c) {
@@ -160,8 +162,9 @@ final class Link {
             // While the app is open it does this work itself.
             if (gone(c) && !MainActivity.busy()) {
                 if (!Theme.otherThemeActive()) {
-                    // Strip comes back here when the screen goes off or Wi-Fi returns, Push and KeepJob now and then.
-                    if (lit(c) || !wifi(c) || !due(c) || !again(c)) return;
+                    // Strip comes back here after the removal, when the screen goes off or Wi-Fi returns, Push and KeepJob now and then.
+                    // With neither Wi-Fi nor the waiting script the notification of tell() helps: one tap, see direct().
+                    if ((wifi(c) || standsBy(c)) && (!calm(c) || !due(c) || !again(c))) return;
                 } else if (prefs(c).getLong("tried", -1) != packSize()) {
                     prefs(c).edit().putLong("tried", packSize()).commit();
                     if (ensure(c).equals("ok")) ask(c, "apply", 120_000);
@@ -172,6 +175,48 @@ final class Link {
         }
     }
 
+    /** Every change of theme draws all apps again, so not during a call and not in a game or a film. */
+    private static boolean calm(Context c) {
+        return !lit(c) || c.getSystemService(android.media.AudioManager.class).getMode() == android.media.AudioManager.MODE_NORMAL
+                && android.content.res.Resources.getSystem().getConfiguration().orientation != android.content.res.Configuration.ORIENTATION_LANDSCAPE;
+    }
+
+    /**
+     * Without Wi-Fi there is no shell, but any app may open the page of the Themes app that applies what is already stored there.
+     * It shows on the screen, so only after a tap of the user. "no wifi" when the wallpaper could not be put back afterwards.
+     */
+    static String direct(Context c) {
+        SharedPreferences p = prefs(c);
+        android.app.WallpaperManager wm = c.getSystemService(android.app.WallpaperManager.class);
+        String id = p.getString("themeId", "");
+        if (id.isEmpty() || wm.getWallpaperInfo() != null || wm.getWallpaperId(1) != p.getInt("wall1", 0) || wm.getWallpaperId(2) != p.getInt("wall2", 0)) return "no wifi";
+        c.startActivity(new android.content.Intent("android.intent.action.VIEW", android.net.Uri.parse("ViewLocalResource://view.local.resource#" + id))
+                .setClassName("com.android.thememanager", "com.android.thememanager.module.detail.view.ThemeDetailActivity")
+                .addFlags(0x18808000).putExtra("REQUEST_RESOURCE_CODE", "theme").putExtra("REQUEST_SOURCE_TYPE", 1).putExtra("REQUEST_APPLY_EVENT", true));
+        for (int i = 0; i < 80 && gone(c); i++) SystemClock.sleep(500);
+        String r = gone(c) ? "timeout" : "ok";
+        android.util.Log.i("ToiUuXiaomi", "pack put back without the shell: " + r);
+        if (r.equals("ok")) {
+            SystemClock.sleep(3000);
+            for (int w = 1; w <= 2; w++) if (wm.getWallpaperId(w) != p.getInt("wall" + w, 0) && p.getInt("saved" + w, -1) == p.getInt("wall" + w, 0))
+                try (InputStream in = new java.io.FileInputStream(wall(c, w))) { wm.setStream(in, null, true, w); p.edit().putInt("saved" + w, wm.getWallpaperId(w)).commit(); }
+                catch (java.io.IOException e) { android.util.Log.i("ToiUuXiaomi", "wallpaper " + e); }
+            walls(c);
+        }
+        c.startActivity(new android.content.Intent(c, MainActivity.class).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK | android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP));
+        tell(c);
+        return r;
+    }
+
+    /** A copy only this app can read, for direct(). */
+    static java.io.File wall(Context c, int which) { return new java.io.File(c.getFilesDir(), "wallpaper" + which); }
+
+    /** Tells later whether the user has chosen another wallpaper since the pack went on. */
+    static void walls(Context c) {
+        android.app.WallpaperManager wm = c.getSystemService(android.app.WallpaperManager.class);
+        prefs(c).edit().putInt("wall1", wm.getWallpaperId(1)).putInt("wall2", wm.getWallpaperId(2)).commit();
+    }
+
     /** False when it did not come to a try. */
     private static boolean again(Context c) {
         // Without this the processor falls asleep half way.
@@ -179,13 +224,15 @@ final class Link {
                 .newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "toiuuxiaomi:pack");
         w.acquire(120_000);
         try {
-            // The screen often goes off only for a moment.
+            // The screen often goes off only for a moment, and a theme the user is just putting on needs one too.
             SystemClock.sleep(5000);
-            if (lit(c) || !gone(c)) return false;
+            if (!calm(c) || !gone(c) || Theme.otherThemeActive()) return false;
             long now = System.currentTimeMillis();
             prefs(c).edit().putInt("againTries", tries(c, now) + 1).putLong("againAt", now).commit();
             String r = ensure(c);
             if (r.equals("ok")) r = ask(c, "apply quiet", 90_000);
+            // Nothing was tried, so it may start at once when Wi-Fi returns.
+            else if (r.equals("no wifi")) prefs(c).edit().remove("againAt").commit();
             android.util.Log.i("ToiUuXiaomi", "pack put back: " + r);
             leave(c);
             return true;
@@ -302,7 +349,7 @@ final class Link {
     private static String ensureOnce(Context c, boolean refreshKey) {
         boolean running = alive(c);
         if (running && !refreshKey) return "ok";
-        if (!wifi(c)) return "no wifi";
+        if (!wifi(c)) return knock(c) ? "ok" : "no wifi";
         try {
             Settings.Global.putInt(c.getContentResolver(), "adb_wifi_enabled", 1);
         } catch (SecurityException e) {
@@ -322,6 +369,47 @@ final class Link {
             SystemClock.sleep(250);
         }
         return "daemon did not answer";
+    }
+
+    /** USB debugging is on, so the script of Daemon.standBy can still be there. */
+    static boolean standsBy(Context c) {
+        return Settings.Global.getInt(c.getContentResolver(), "adb_enabled", 0) == 1 && prefs(c).contains("d") && !on(c, "deaf");
+    }
+
+    /** Puts down a file and waits until the script, which looks every ten seconds, has taken it away. */
+    private static boolean taken(Context c, String name) {
+        java.io.File dir = c.getExternalFilesDir(null), f = new java.io.File(dir, name);
+        try {
+            if (dir == null || !f.createNewFile() && !f.exists()) return false;
+            for (int i = 0; i < 28 && f.exists(); i++) SystemClock.sleep(500);
+            return !f.exists();
+        } catch (java.io.IOException e) { return false; } finally { f.delete(); }
+    }
+
+    /** The script lives as long as this stays the same: one start of the phone, one version of the app. */
+    private static String life(Context c) { return Settings.Global.getInt(c.getContentResolver(), "boot_count", 0) + " " + c.getApplicationInfo().sourceDir; }
+
+    /** Starts the script again after a restart or an update, a matter of seconds, as soon as there is Wi-Fi and also with the screen on. */
+    static void settle(Context c) {
+        synchronized (KeepJob.class) {
+            if (!prefs(c).contains("d") || life(c).equals(prefs(c).getString("waits", "")) || MainActivity.busy() || !wifi(c)
+                    || Settings.Global.getInt(c.getContentResolver(), "adb_enabled", 0) != 1) return;
+            android.util.Log.i("ToiUuXiaomi", "script started again: " + ensure(c));
+            leave(c);
+        }
+    }
+
+    /** Whether the script still waits. Android ends it with every restart of the phone and of adbd. */
+    static boolean hears(Context c) { return standsBy(c) && taken(c, "ping"); }
+
+    /** Starts the helper without Wi-Fi. */
+    private static boolean knock(Context c) {
+        if (!standsBy(c)) return false;
+        boolean up = false;
+        if (taken(c, "knock")) for (int i = 0; i < 40 && !(up = alive(c)); i++) SystemClock.sleep(250);
+        android.util.Log.i("ToiUuXiaomi", "helper without Wi-Fi: " + up);
+        if (!up) prefs(c).edit().putBoolean("deaf", true).commit();
+        return up;
     }
 
     static String startCommand(Context c) {

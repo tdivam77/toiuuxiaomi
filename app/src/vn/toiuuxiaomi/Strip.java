@@ -51,13 +51,23 @@ public final class Strip extends Service {
     /** Every theme change ends in a configuration change; look when the files have settled. */
     private final Runnable pack = () -> new Thread(() -> Link.putBack(getApplicationContext())).start();
 
+    /** HyperOS has emptied the theme folder. Another theme of the user's needs longer until its files are there, see pack. */
+    private final Runnable emptied = () -> { if (Link.gone(this) && !Theme.otherThemeActive()) pack.run(); };
+
+    private final Runnable settle = () -> new Thread(() -> Link.settle(getApplicationContext())).start();
+
     private final android.content.BroadcastReceiver dark = new android.content.BroadcastReceiver() {
-        @Override public void onReceive(Context c, Intent i) { if (Link.gone(c)) pack.run(); }
+        @Override public void onReceive(Context c, Intent i) { settle.run(); if (Link.gone(c)) pack.run(); }
     };
 
     /** The pack can only go back over Wi-Fi, and a weak one is often away just when HyperOS checks. */
     private final android.net.ConnectivityManager.NetworkCallback wifi = new android.net.ConnectivityManager.NetworkCallback() {
-        @Override public void onAvailable(android.net.Network n) { if (Link.gone(Strip.this)) main.postDelayed(pack, 2000); }
+        @Override public void onAvailable(android.net.Network n) {
+            // Comes at once when Wi-Fi was there before this service, so also after every start of the phone.
+            main.removeCallbacks(settle);
+            main.postDelayed(settle, 5000);
+            if (Link.gone(Strip.this)) main.postDelayed(pack, 2000);
+        }
     };
 
     static void sync(Context c) {
@@ -138,6 +148,8 @@ public final class Strip extends Service {
         add();
         main.removeCallbacks(pack);
         main.postDelayed(pack, 40_000);
+        main.removeCallbacks(emptied);
+        main.postDelayed(emptied, 15_000);
     }
     @Override public int onStartCommand(Intent i, int f, int id) {
         if (i != null && "skip".equals(i.getAction())) { Home.answered(this); return START_STICKY; }
@@ -161,6 +173,8 @@ public final class Strip extends Service {
         getContentResolver().unregisterContentObserver(changed);
         main.removeCallbacks(assist);
         main.removeCallbacks(pack);
+        main.removeCallbacks(emptied);
+        main.removeCallbacks(settle);
     }
 
     /** Lights up over the system's line while a finger holds it. At rest it draws nothing and costs nothing. */

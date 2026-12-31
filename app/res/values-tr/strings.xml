@@ -10,7 +10,7 @@
     <string name="locale">Sistem Vietnamca kalsın</string>
     <string name="vi_channel">Dil paketi</string>
     <string name="vi_gone">Temalar uygulaması dil paketini kaldırdı</string>
-    <string name="vi_again">Yeniden uygulamak için dokunun (yaklaşık 30 saniye, Wi-Fi gerekir)</string>
+    <string name="vi_again">Yeniden uygulamak için dokunun (yaklaşık 30 saniye)</string>
     <string name="apply">Dil paketini şimdi uygula</string>
     <string name="optimize">Optimize et</string>
     <string name="trim">Uygulama önbelleğini temizle</string>

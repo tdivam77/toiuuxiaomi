@@ -10,7 +10,7 @@
     <string name="locale">Mantieni il sistema in vietnamita</string>
     <string name="vi_channel">Pacchetto lingua</string>
     <string name="vi_gone">L’app Temi ha rimosso il pacchetto lingua</string>
-    <string name="vi_again">Tocca per applicarlo di nuovo (circa 30 secondi, serve il Wi-Fi)</string>
+    <string name="vi_again">Tocca per applicarlo di nuovo (circa 30 secondi)</string>
     <string name="apply">Applica subito il pacchetto lingua</string>
     <string name="optimize">Ottimizza</string>
     <string name="trim">Svuota la cache delle app</string>

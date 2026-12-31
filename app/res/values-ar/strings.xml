@@ -10,7 +10,7 @@
     <string name="locale">إبقاء النظام بالفيتنامية</string>
     <string name="vi_channel">حزمة اللغة</string>
     <string name="vi_gone">أزال تطبيق السمات حزمة اللغة</string>
-    <string name="vi_again">اضغط لتطبيقها مجددًا (نحو 30 ثانية، تتطلب Wi-Fi)</string>
+    <string name="vi_again">اضغط لتطبيقها مجددًا (نحو 30 ثانية)</string>
     <string name="apply">تطبيق حزمة اللغة الآن</string>
     <string name="optimize">تحسين</string>
     <string name="trim">مسح ذاكرة التخزين المؤقت</string>

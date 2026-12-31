@@ -46,12 +46,10 @@ final class Theme {
     /** A language pack is a theme file that carries text only. */
     static final String NO_PACK = "choose a language pack first";
 
-    /** A private build (build.ps1 -Own) carries its owner's language pack. */
-    static boolean bundled(String apk) {
-        try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(apk)) { return z.getEntry("assets/own-pack.mtz") != null; } catch (java.io.IOException e) { return false; }
-    }
-
-    /** Puts what a private build carries where chosen files go, once for each new file, so that a later choice of the user stays. */
+    /**
+     * A build can carry a language pack and fonts (build.ps1). They go where chosen files go, once for each new file. A pack the user
+     * has chosen has no sum here (setPack) and is never replaced. "ownNew" tells the app that a pack waits to be applied.
+     */
     static void unpack() {
         try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(System.getenv("CLASSPATH"))) {
             for (java.util.zip.ZipEntry e : java.util.Collections.list(z.entries())) {
@@ -59,9 +57,19 @@ final class Theme {
                 if (!n.startsWith("assets/own-")) continue;
                 File f = n.endsWith(".mtz") ? PACK : new File(OWN_FONTS, n.substring(11));
                 String sum = Long.toHexString(e.getCrc());
-                if (f.isFile() && sum.equals(Daemon.conf.getProperty(n))) continue;
-                if (f != PACK) remember(new File(f.getName()), z.getInputStream(e).readAllBytes());
-                else try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) { o.write(z.getInputStream(e).readAllBytes()); }
+                String had = Daemon.conf.getProperty(n);
+                if (f.isFile() && (sum.equals(had) || f == PACK && had == null)) continue;
+                byte[] b = z.getInputStream(e).readAllBytes();
+                if (f != PACK) remember(new File(f.getName()), b);
+                else {
+                    try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) { o.write(b); }
+                    // again() applies what was merged last, so the new texts have to get in there too, on top of the user's theme.
+                    if (NAMED.isFile()) try {
+                        byte[] both = Merge.zip(Merge.merge(Merge.unzip(Merge.read(NAMED)), Merge.unzip(b)));
+                        try (java.io.FileOutputStream o = new java.io.FileOutputStream(NAMED)) { o.write(both); }
+                    } catch (Exception x) { Daemon.log("unpack " + x); NAMED.delete(); }
+                    Daemon.conf.setProperty("ownNew", "1");
+                }
                 Daemon.conf.setProperty(n, sum);
                 Daemon.saveConf();
             }
@@ -73,6 +81,9 @@ final class Theme {
             byte[] b = Merge.read(new File(path));
             if (Merge.unzip(b).get("description.xml") == null) return "not a theme file";
             try (java.io.FileOutputStream o = new java.io.FileOutputStream(PACK)) { o.write(b); }
+            Daemon.conf.remove("assets/own-pack.mtz");
+            Daemon.conf.remove("ownNew");
+            Daemon.saveConf();
             return "ok";
         } catch (Throwable e) {
             return "error " + e;
@@ -118,7 +129,8 @@ final class Theme {
         // The Themes app reports success even when it has left out the parts that carry most of the text.
         for (String p : PROBES) if (s.equals("ok") && m.containsKey(p) && !new File(LIVE, p).exists()) s = "partial";
         if (s.equals("ok") && TYPE.isFile() && FONT_LIVE.length() != TYPE.length()) Daemon.log("font again " + applyFont(Merge.read(TYPE)));
-        if (s.equals("ok")) Daemon.run("content", "call", "--uri", "content://vn.toiuuxiaomi.bridge", "--method", "packed");
+        if (s.equals("ok") && Daemon.conf.remove("ownNew") != null) Daemon.saveConf();
+        if (s.equals("ok")) Daemon.run("content", "call", "--uri", "content://vn.toiuuxiaomi.bridge", "--method", "packed", "--arg", id);
         return s;
     }
 

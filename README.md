@@ -30,7 +30,10 @@ Cách khác, bằng máy tính Windows và cáp: bật cả **Gỡ lỗi USB**, 
 
 ### Giới hạn
 
-- HyperOS gỡ gói ngôn ngữ khoảng 30 phút sau khi khởi động máy và mỗi 8 giờ sau đó. App tự áp dụng lại khi màn hình tắt (cần Wi-Fi).
+- **Chỉ khi bạn dùng gói ngôn ngữ:** HyperOS tự gỡ các gói không lấy từ kho giao diện của Xiaomi, khoảng 30 phút sau khi khởi động máy rồi mỗi 8 giờ. App tự áp dụng lại, thường trong chưa đầy một phút, bạn không phải bấm gì (đo trên Xiaomi 15 Ultra: 40 giây khi màn hình sáng và không có Wi-Fi). Đang gọi hoặc xoay ngang màn hình thì app chờ xong mới làm.
+- Để tự áp dụng lại, app cần Wi-Fi, hoặc **USB debugging** đang bật. Tắt USB debugging thì chỉ còn cách qua Wi-Fi. Sau mỗi lần khởi động lại, máy cần bắt được Wi-Fi một lần. Không có cả hai thì app chờ và hiện thông báo.
+- Android quên khóa ghép nối nếu 7 ngày liền không dùng đến, ví dụ khi không có Wi-Fi. Khi đó phải ghép nối lại.
+- Cử chỉ và thông báo không bị việc gỡ gói ảnh hưởng.
 - Một số app cài sẵn không gỡ được, app chỉ tắt chúng đi.
 
 ## English
@@ -63,7 +66,10 @@ Or with a Windows PC and a cable: turn on **USB debugging** too, download this r
 
 ### Limits
 
-- HyperOS takes the language pack away about 30 minutes after a start and every 8 hours after that. The app applies it again by itself once the screen is off (needs Wi-Fi).
+- **Only if you use a language pack:** HyperOS removes packs that do not come from Xiaomi's theme store, about 30 minutes after a start and then every 8 hours. The app applies the pack again by itself, usually in less than a minute, with nothing to tap (measured on a Xiaomi 15 Ultra: 40 seconds with the screen on and no Wi-Fi). During a call or in landscape it waits until that is over.
+- For this the app needs Wi-Fi, or **USB debugging** left on. With USB debugging off only the way over Wi-Fi is left. After every restart the phone needs Wi-Fi once. With neither, the app waits and shows a notification.
+- Android forgets the pairing key when it is not used for 7 days in a row, for example without Wi-Fi. Then the phone has to be paired again.
+- Gestures and notifications are not affected by the removal.
 - Some preinstalled apps cannot be removed, only turned off.
 
 ### Make a language pack

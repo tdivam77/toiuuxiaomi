@@ -10,7 +10,7 @@
     <string name="locale">सिस्टम को वियतनामी में रखें</string>
     <string name="vi_channel">भाषा पैक</string>
     <string name="vi_gone">थीम ऐप ने भाषा पैक हटा दिया है</string>
-    <string name="vi_again">फिर से लागू करने के लिए टैप करें (लगभग 30 सेकंड, Wi-Fi ज़रूरी)</string>
+    <string name="vi_again">फिर से लागू करने के लिए टैप करें (लगभग 30 सेकंड)</string>
     <string name="apply">भाषा पैक अभी लागू करें</string>
     <string name="optimize">ऑप्टिमाइज़ करें</string>
     <string name="trim">ऐप कैश साफ़ करें</string>
